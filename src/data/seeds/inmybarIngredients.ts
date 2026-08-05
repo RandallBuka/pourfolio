@@ -3732,15 +3732,6 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     category: 'Spirits',
   },
   {
-    id: 'brand-cardinal-calvados-brandy',
-    name: 'Cardinal Calvados Brandy',
-    genericName: 'Brandy',
-    company: 'Cardinal',
-    country: 'France',
-    type: 'Brandy',
-    category: 'Spirits',
-  },
-  {
     id: 'brand-cardinal-fine-calvados',
     name: 'Cardinal Fine Calvados',
     genericName: 'Brandy',
