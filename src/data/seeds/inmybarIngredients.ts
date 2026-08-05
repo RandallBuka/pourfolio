@@ -4037,8 +4037,8 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     category: 'Spirits',
   },
   {
-    id: 'brand-charbay-tropical-rum',
-    name: 'Charbay Tropical Rum',
+    id: 'brand-charbay-tropical-islands-cane-rum',
+    name: 'Charbay Tropical Islands Cane Rum',
     genericName: 'Rum',
     company: 'Charbay',
     country: 'USA',

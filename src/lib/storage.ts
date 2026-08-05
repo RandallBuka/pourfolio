@@ -33,6 +33,7 @@ const INGREDIENT_ID_ALIASES: Record<string, string> = {
   'brand-cardinal-calvados-brandy': 'brand-cardinal-fine-calvados',
   'brand-carpano-antica-sweet-vermouth': 'brand-carpano-antica-formula',
   'brand-celtic-crossing-liqueur': 'brand-celtic-honey-liqueur',
+  'brand-charbay-tropical-rum': 'brand-charbay-tropical-islands-cane-rum',
 }
 
 function remapIngredientId(id: string): string {
