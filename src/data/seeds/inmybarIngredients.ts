@@ -3924,15 +3924,6 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     category: 'Garnishes',
   },
   {
-    id: 'brand-celtic-crossing-liqueur',
-    name: 'Celtic Crossing Liqueur',
-    genericName: 'Honey Liqueur',
-    company: 'Celtic Brands, Inc.',
-    country: 'Ireland',
-    type: 'Liqueur',
-    category: 'Spirits',
-  },
-  {
     id: 'brand-celtic-honey-liqueur',
     name: 'Celtic Honey Liqueur',
     genericName: 'Honey Liqueur',
