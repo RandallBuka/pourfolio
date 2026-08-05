@@ -72,7 +72,6 @@ const spiritBrands: Array<Omit<Ingredient, 'id' | 'category'> & { category?: Ing
   { name: 'Southern Comfort Cherry', genericName: 'Whiskey Liqueur', company: 'Sazerac', country: 'USA', flavor: 'Cherry', category: 'Liqueurs' },
   { name: 'Vincent Van Gogh PB & J Vodka', genericName: 'Vodka', company: 'Vincent Van Gogh', country: 'Netherlands', flavor: 'PB&J', category: 'Spirits' },
   // Vermouth & bitters
-  { name: 'Carpano Antica Sweet Vermouth', genericName: 'Sweet Vermouth', company: 'Fratelli Branca', country: 'Italy', category: 'Mixers' },
   { name: 'Dolin Dry Vermouth', genericName: 'Dry Vermouth', company: 'Dolin', country: 'France', category: 'Mixers' },
   { name: 'Angostura Bitters', genericName: 'Bitters', company: 'Angostura', country: 'Trinidad', category: 'Mixers' },
 ]

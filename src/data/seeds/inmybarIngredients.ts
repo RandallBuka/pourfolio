@@ -3753,10 +3753,10 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     id: 'brand-carpano-antica-formula',
     name: 'Carpano Antica Formula',
     genericName: 'Sweet Vermouth',
-    company: 'Carpano',
+    company: 'Fratelli Branca',
     country: 'Italy',
     type: 'Vermouth',
-    category: 'Spirits',
+    category: 'Mixers',
   },
   {
     id: 'brand-carpano-punt-e-mes',
