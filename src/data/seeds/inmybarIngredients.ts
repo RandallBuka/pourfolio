@@ -4823,7 +4823,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   {
     id: 'brand-cointreau-liqueur',
     name: 'Cointreau Liqueur',
-    genericName: 'Orange Liqueur',
+    genericName: 'Triple Sec',
     company: 'Cointreau',
     country: 'France',
     flavor: 'Orange',

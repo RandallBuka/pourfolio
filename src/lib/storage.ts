@@ -44,6 +44,7 @@ const INGREDIENT_ID_ALIASES: Record<string, string> = {
   'brand-coconut-jack-pineapple-rum': 'brand-calico-jack-pineapple-coconut-rum',
   'brand-coconut-jack-whipped-cream-rum': 'brand-calico-jack-whipped-rum',
   'brand-coconut-jack-coconut-rum': 'brand-calico-jack-coconut-rum',
+  'brand-cointreau': 'brand-cointreau-liqueur',
 }
 
 function remapIngredientId(id: string): string {

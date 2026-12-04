@@ -62,7 +62,6 @@ const spiritBrands: Array<Omit<Ingredient, 'id' | 'category'> & { category?: Ing
   { name: 'Jagermeister', genericName: 'Herbal Liqueur', company: 'Mast-Jagermeister', country: 'Germany', category: 'Liqueurs' },
   { name: 'Kahlua Coffee Liqueur', genericName: 'Coffee Liqueur', company: 'Pernod Ricard', country: 'Mexico', category: 'Liqueurs' },
   { name: 'Baileys Irish Cream', genericName: 'Irish Cream', company: 'Diageo', country: 'Ireland', category: 'Liqueurs' },
-  { name: 'Cointreau', genericName: 'Triple Sec', company: 'Remy Cointreau', country: 'France', category: 'Liqueurs' },
   { name: 'Grand Marnier', genericName: 'Orange Liqueur', company: 'Marnier Lapostolle', country: 'France', category: 'Liqueurs' },
   { name: 'Campari', genericName: 'Bitter Liqueur', company: 'Campari', country: 'Italy', category: 'Liqueurs' },
   { name: 'Aperol', genericName: 'Bitter Liqueur', company: 'Campari', country: 'Italy', category: 'Liqueurs' },
