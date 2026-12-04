@@ -170,11 +170,15 @@ export function subscribeCatalogLoaded(listener: () => void): () => void {
   return () => catalogListeners.delete(listener)
 }
 
-async function fetchWithTimeout(url: string, ms = CATALOG_FETCH_MS): Promise<Response> {
+async function fetchWithTimeout(
+  url: string,
+  ms = CATALOG_FETCH_MS,
+  cache: RequestCache = 'no-cache'
+): Promise<Response> {
   const controller = new AbortController()
   const timer = window.setTimeout(() => controller.abort(), ms)
   try {
-    return await fetch(url, { signal: controller.signal })
+    return await fetch(url, { signal: controller.signal, cache })
   } finally {
     window.clearTimeout(timer)
   }
@@ -226,7 +230,7 @@ export function clearCatalogCache(): void {
 
 async function fetchRemoteVersion(base: string): Promise<number> {
   try {
-    const versionRes = await fetchWithTimeout(`${base}catalog/version.json`)
+    const versionRes = await fetchWithTimeout(`${base}catalog/version.json`, CATALOG_FETCH_MS, 'no-store')
     if (!versionRes.ok) return 0
     const data = (await versionRes.json()) as { version?: number }
     return data.version ?? 0
@@ -273,9 +277,10 @@ export async function loadCatalog(): Promise<void> {
     }
 
     try {
+      const qs = remoteVersion > 0 ? `?v=${remoteVersion}` : ''
       const [ingRes, drinkRes] = await Promise.all([
-        fetchWithTimeout(`${base}catalog/ingredients.json`),
-        fetchWithTimeout(`${base}catalog/drinks.json`),
+        fetchWithTimeout(`${base}catalog/ingredients.json${qs}`),
+        fetchWithTimeout(`${base}catalog/drinks.json${qs}`),
       ])
       if (!ingRes.ok || !drinkRes.ok) {
         if (cached) applyCatalog(cached.ingredients, cached.drinks)
