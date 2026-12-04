@@ -4613,15 +4613,6 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     category: 'Spirits',
   },
   {
-    id: 'brand-clear-madness-moonshine',
-    name: 'Clear Madness Moonshine',
-    genericName: 'Whiskey',
-    company: 'C and C Shine',
-    country: 'USA',
-    type: 'Whiskey',
-    category: 'Spirits',
-  },
-  {
     id: 'brand-clear-spring-190-proof-grain-alcohol',
     name: 'Clear Spring 190 Proof Grain Alcohol',
     genericName: 'Grain Alcohol',
