@@ -4625,7 +4625,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     id: 'brand-clement-premiere-cane-rum',
     name: 'Clément Première Canne',
     genericName: 'Rum',
-    company: 'Clement',
+    company: 'Clément',
     country: 'Martinique',
     type: 'Rum',
     category: 'Spirits',
