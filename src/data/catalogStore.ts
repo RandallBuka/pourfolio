@@ -42,6 +42,7 @@ const REMOVED_CATALOG_IDS = new Set([
   'brand-coconut-jack-grape-rum',
   'brand-coconut-jack-orange-rum',
   'brand-cotton-candy-liqueur',
+  'brand-cruz-del-sol-blanco-tequila',
 ])
 
 /** Rename retired catalog ids when stale caches still carry the old rows. */
@@ -121,6 +122,10 @@ const RENAMED_CATALOG_IDS: Record<string, { id: string; name: string }> = {
   'brand-courvoisier-vsop-exclusif': {
     id: 'brand-courvoisier-vsop-exclusif',
     name: 'Courvoisier VSOP Exclusif',
+  },
+  'brand-cruz-tequila': {
+    id: 'brand-cruz-tequila',
+    name: 'Cruz Silver Tequila',
   },
   'brand-courvosier-rose-cognac': {
     id: 'brand-courvosier-rose-cognac',
