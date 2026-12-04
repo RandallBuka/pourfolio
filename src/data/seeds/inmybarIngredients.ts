@@ -15465,7 +15465,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     name: 'Pinnacle Cotton Candy Vodka',
     genericName: 'Cotton Candy Vodka',
     company: 'Pinnacle',
-    country: 'France',
+    country: 'USA',
     type: 'Vodka',
     category: 'Spirits',
   },
