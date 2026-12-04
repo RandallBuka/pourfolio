@@ -35,6 +35,8 @@ const REMOVED_CATALOG_IDS = new Set([
   'brand-celtic-crossing-liqueur',
   'brand-charbay-tropical-rum',
   'brand-ciroc-snap-frost-vodka',
+  'brand-clear-creek-nv-grappa-pinot-grigio',
+  'brand-clear-creek-nv-grappa-pinot-noir',
 ])
 
 /** Rename retired catalog ids when stale caches still carry the old rows. */
@@ -94,6 +96,14 @@ const RENAMED_CATALOG_IDS: Record<string, { id: string; name: string }> = {
   'brand-ciroc-snap-frost-vodka': {
     id: 'brand-ciroc-premium-vodka',
     name: 'Ciroc Premium Vodka',
+  },
+  'brand-clear-creek-nv-grappa-pinot-grigio': {
+    id: 'brand-clear-creek-grappa-of-pinot-grigio',
+    name: 'Clear Creek Grappa of Pinot Grigio',
+  },
+  'brand-clear-creek-nv-grappa-pinot-noir': {
+    id: 'brand-clear-creek-grappa-of-oregon-pinot-noir',
+    name: 'Clear Creek Grappa of Oregon Pinot Noir',
   },
 }
 

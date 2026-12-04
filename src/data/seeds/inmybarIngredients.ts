@@ -4546,8 +4546,8 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     category: 'Spirits',
   },
   {
-    id: 'brand-clear-creek-nv-grappa-pinot-grigio',
-    name: 'Clear Creek NV Grappa Pinot Grigio',
+    id: 'brand-clear-creek-grappa-of-pinot-grigio',
+    name: 'Clear Creek Grappa of Pinot Grigio',
     genericName: 'Grappa',
     company: 'Clear Creek Distillery',
     country: 'USA',
@@ -4555,8 +4555,8 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     category: 'Spirits',
   },
   {
-    id: 'brand-clear-creek-nv-grappa-pinot-noir',
-    name: 'Clear Creek NV Grappa Pinot Noir',
+    id: 'brand-clear-creek-grappa-of-oregon-pinot-noir',
+    name: 'Clear Creek Grappa of Oregon Pinot Noir',
     genericName: 'Grappa',
     company: 'Clear Creek Distillery',
     country: 'USA',

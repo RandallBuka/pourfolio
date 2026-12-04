@@ -35,6 +35,8 @@ const INGREDIENT_ID_ALIASES: Record<string, string> = {
   'brand-celtic-crossing-liqueur': 'brand-celtic-honey-liqueur',
   'brand-charbay-tropical-rum': 'brand-charbay-tropical-islands-cane-rum',
   'brand-ciroc-snap-frost-vodka': 'brand-ciroc-premium-vodka',
+  'brand-clear-creek-nv-grappa-pinot-grigio': 'brand-clear-creek-grappa-of-pinot-grigio',
+  'brand-clear-creek-nv-grappa-pinot-noir': 'brand-clear-creek-grappa-of-oregon-pinot-noir',
 }
 
 function remapIngredientId(id: string): string {
