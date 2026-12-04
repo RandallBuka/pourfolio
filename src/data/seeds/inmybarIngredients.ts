@@ -4659,7 +4659,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   },
   {
     id: 'brand-clontarf-irish-whiskey-black-label',
-    name: 'Clontarf Irish Whiskey Black Label',
+    name: 'Clontarf 1014 Classic',
     genericName: 'Irish Whiskey',
     company: 'Clontarf Whiskies',
     country: 'Ireland',
@@ -4668,7 +4668,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   },
   {
     id: 'brand-clontarf-single-malt-irish-whiskey',
-    name: 'Clontarf Single Malt Irish Whiskey',
+    name: 'Clontarf 1014 Single Malt',
     genericName: 'Irish Whiskey',
     company: 'Clontarf Whiskies',
     country: 'Ireland',
