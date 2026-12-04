@@ -20,7 +20,7 @@ export const INGREDIENT_US_STATES: Record<string, string> = {
   'brand-three-olives-vanilla-vodka': 'California',
   'brand-seagram-s-raspberry-twisted-gin': 'Illinois',
   'brand-zephyr-blu-gin': 'California',
-  'brand-coconut-jack-coconut-rum': 'Florida',
+  'brand-calico-jack-coconut-rum': 'Florida',
   'brand-seagram-s-citrus-rum': 'Illinois',
 
   // Liqueurs

@@ -38,6 +38,9 @@ const REMOVED_CATALOG_IDS = new Set([
   'brand-clear-creek-nv-grappa-pinot-grigio',
   'brand-clear-creek-nv-grappa-pinot-noir',
   'brand-clear-madness-moonshine',
+  'brand-coconut-jack-banana-rum',
+  'brand-coconut-jack-grape-rum',
+  'brand-coconut-jack-orange-rum',
 ])
 
 /** Rename retired catalog ids when stale caches still carry the old rows. */
@@ -109,6 +112,26 @@ const RENAMED_CATALOG_IDS: Record<string, { id: string; name: string }> = {
   'brand-cream-of-coconut': {
     id: 'gen-cream-of-coconut',
     name: 'Cream of Coconut',
+  },
+  'brand-coconut-jack-cherry-rum': {
+    id: 'brand-calico-jack-cherry-rum',
+    name: 'Calico Jack Cherry Rum',
+  },
+  'brand-coconut-jack-mango-rum': {
+    id: 'brand-calico-jack-mango-rum',
+    name: 'Calico Jack Mango Rum',
+  },
+  'brand-coconut-jack-pineapple-rum': {
+    id: 'brand-calico-jack-pineapple-coconut-rum',
+    name: 'Calico Jack Pineapple Coconut Rum',
+  },
+  'brand-coconut-jack-whipped-cream-rum': {
+    id: 'brand-calico-jack-whipped-rum',
+    name: 'Calico Jack Whipped Rum',
+  },
+  'brand-coconut-jack-coconut-rum': {
+    id: 'brand-calico-jack-coconut-rum',
+    name: 'Calico Jack Coconut Rum',
   },
   'gen-coconut-cream': {
     id: 'gen-cream-of-coconut',

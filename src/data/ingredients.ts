@@ -42,7 +42,7 @@ const spiritBrands: Array<Omit<Ingredient, 'id' | 'category'> & { category?: Ing
   { name: 'Mount Gay Black Rum', genericName: 'Dark Rum', company: 'Remy Cointreau', country: 'Barbados', category: 'Spirits' },
   { name: 'Cruzan Aged Dark Rum', genericName: 'Dark Rum', company: 'Beam Suntory', country: 'USVI', category: 'Spirits' },
   { name: 'Cruzan 151 Rum', genericName: 'Rum', company: 'Beam Suntory', country: 'USVI', category: 'Spirits' },
-  { name: 'Coconut Jack Coconut Rum', genericName: 'Rum', company: 'Coconut Jack', country: 'USA', flavor: 'Coconut', category: 'Spirits' },
+  { name: 'Calico Jack Coconut Rum', genericName: 'Rum', company: 'Calico Jack', country: 'USA', flavor: 'Coconut', category: 'Spirits' },
   { name: 'Seagram\'s Citrus Rum', genericName: 'Rum', company: 'Diageo', country: 'USA', flavor: 'Citrus', category: 'Spirits' },
   // Tequila
   { name: 'Patron Silver Tequila', genericName: 'Tequila', company: 'Bacardi', country: 'Mexico', category: 'Spirits' },

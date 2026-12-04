@@ -39,6 +39,11 @@ const INGREDIENT_ID_ALIASES: Record<string, string> = {
   'brand-clear-creek-nv-grappa-pinot-noir': 'brand-clear-creek-grappa-of-oregon-pinot-noir',
   'brand-cream-of-coconut': 'gen-cream-of-coconut',
   'gen-coconut-cream': 'gen-cream-of-coconut',
+  'brand-coconut-jack-cherry-rum': 'brand-calico-jack-cherry-rum',
+  'brand-coconut-jack-mango-rum': 'brand-calico-jack-mango-rum',
+  'brand-coconut-jack-pineapple-rum': 'brand-calico-jack-pineapple-coconut-rum',
+  'brand-coconut-jack-whipped-cream-rum': 'brand-calico-jack-whipped-rum',
+  'brand-coconut-jack-coconut-rum': 'brand-calico-jack-coconut-rum',
 }
 
 function remapIngredientId(id: string): string {
