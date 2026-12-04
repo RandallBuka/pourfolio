@@ -4801,9 +4801,9 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   },
   {
     id: 'brand-coeur-de-lion-calvados',
-    name: 'Coeur De Lion Calvados',
+    name: 'Coeur de Lion Calvados',
     genericName: 'Brandy',
-    company: 'Coeur De Lion',
+    company: 'Christian Drouin',
     country: 'France',
     type: 'Brandy',
     category: 'Spirits',
