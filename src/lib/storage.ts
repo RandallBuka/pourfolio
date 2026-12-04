@@ -48,6 +48,7 @@ const INGREDIENT_ID_ALIASES: Record<string, string> = {
   'brand-cotton-candy-liqueur': 'gen-cotton-candy-liqueur',
   'brand-courvoisier-vsop': 'brand-courvoisier-cognac-vsop',
   'brand-cruz-del-sol-blanco-tequila': 'brand-cruz-tequila',
+  'brand-cruzan-aged-rum-151-proof': 'brand-cruzan-151-rum',
 }
 
 function remapIngredientId(id: string): string {
