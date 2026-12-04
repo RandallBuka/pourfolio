@@ -4623,7 +4623,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   },
   {
     id: 'brand-clement-premiere-cane-rum',
-    name: 'Clement Premiere Cane Rum',
+    name: 'Clément Première Canne',
     genericName: 'Rum',
     company: 'Clement',
     country: 'Martinique',
@@ -4699,7 +4699,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   {
     id: 'brand-cl-ment-mahina-coco',
     name: 'Clément Mahina Coco',
-    genericName: 'Clément Mahina Coco',
+    genericName: 'Coconut Liqueur',
     company: 'Clément',
     country: 'France',
     type: 'Liqueur',
