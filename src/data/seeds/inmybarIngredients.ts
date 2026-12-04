@@ -21388,12 +21388,6 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     category: 'Other',
   },
   {
-    id: 'gen-coconut-cream',
-    name: 'Coconut Cream',
-    genericName: 'Coconut Cream',
-    category: 'Mixers',
-  },
-  {
     id: 'gen-creme-de-cacao',
     name: 'Creme de Cacao',
     genericName: 'Creme de Cacao',

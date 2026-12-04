@@ -252,7 +252,7 @@ export const CORE_SEED_DRINKS: Drink[] = [
   ], 'Rocks glass', 'Shake with ice. Strain over crushed ice. Float dark rum.'),
   cocktail('pina-colada', 'Pina Colada', [
     ing('Light Rum', '2 oz'),
-    ing('Coconut Cream', '1 oz'),
+    ing('Cream of Coconut', '1 oz'),
     ing('Pineapple Juice', '3 oz'),
   ], 'Hurricane glass', 'Blend or shake with ice until smooth.'),
   cocktail('bloody-mary', 'Bloody Mary', [
