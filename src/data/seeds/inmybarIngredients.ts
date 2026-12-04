@@ -5226,7 +5226,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     category: 'Mixers',
   },
   {
-    id: 'brand-cream-of-coconut',
+    id: 'gen-cream-of-coconut',
     name: 'Cream of Coconut',
     genericName: 'Cream of Coconut',
     category: 'Mixers',

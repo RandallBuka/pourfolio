@@ -37,7 +37,8 @@ const INGREDIENT_ID_ALIASES: Record<string, string> = {
   'brand-ciroc-snap-frost-vodka': 'brand-ciroc-premium-vodka',
   'brand-clear-creek-nv-grappa-pinot-grigio': 'brand-clear-creek-grappa-of-pinot-grigio',
   'brand-clear-creek-nv-grappa-pinot-noir': 'brand-clear-creek-grappa-of-oregon-pinot-noir',
-  'gen-coconut-cream': 'brand-cream-of-coconut',
+  'brand-cream-of-coconut': 'gen-cream-of-coconut',
+  'gen-coconut-cream': 'gen-cream-of-coconut',
 }
 
 function remapIngredientId(id: string): string {
