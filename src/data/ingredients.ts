@@ -56,7 +56,6 @@ const spiritBrands: Array<Omit<Ingredient, 'id' | 'category'> & { category?: Ing
   { name: 'Macallan 12 Year', genericName: 'Scotch', company: 'Edrington', country: 'Scotland', category: 'Spirits' },
   // Brandy
   { name: 'Hennessy VS Cognac', genericName: 'Cognac', company: 'Moet Hennessy', country: 'France', category: 'Spirits' },
-  { name: 'Courvoisier VSOP', genericName: 'Cognac', company: 'Beam Suntory', country: 'France', category: 'Spirits' },
   // Liqueurs
   { name: 'Goldschlager', genericName: 'Cinnamon Schnapps', company: 'Sazerac', country: 'Switzerland', category: 'Liqueurs' },
   { name: 'Jagermeister', genericName: 'Herbal Liqueur', company: 'Mast-Jagermeister', country: 'Germany', category: 'Liqueurs' },

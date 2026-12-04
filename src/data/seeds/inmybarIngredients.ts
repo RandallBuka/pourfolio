@@ -5113,7 +5113,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   },
   {
     id: 'brand-courvoisier-c-cognac',
-    name: 'Courvoisier C Cognac',
+    name: 'C by Courvoisier',
     genericName: 'Cognac',
     company: 'Courvoisier',
     country: 'France',
@@ -5149,7 +5149,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   },
   {
     id: 'brand-courvoisier-vsop-exclusif',
-    name: 'Courvoisier Vsop Exclusif',
+    name: 'Courvoisier VSOP Exclusif',
     genericName: 'Cognac',
     company: 'Courvoisier',
     country: 'France',
@@ -5158,7 +5158,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   },
   {
     id: 'brand-courvosier-rose-cognac',
-    name: 'Courvosier Rose Cognac',
+    name: 'Courvoisier Rose Cognac',
     genericName: 'Cognac',
     company: 'Courvoisier',
     country: 'France',

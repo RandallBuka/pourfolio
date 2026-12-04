@@ -114,6 +114,18 @@ const RENAMED_CATALOG_IDS: Record<string, { id: string; name: string }> = {
     id: 'gen-cream-of-coconut',
     name: 'Cream of Coconut',
   },
+  'brand-courvoisier-c-cognac': {
+    id: 'brand-courvoisier-c-cognac',
+    name: 'C by Courvoisier',
+  },
+  'brand-courvoisier-vsop-exclusif': {
+    id: 'brand-courvoisier-vsop-exclusif',
+    name: 'Courvoisier VSOP Exclusif',
+  },
+  'brand-courvosier-rose-cognac': {
+    id: 'brand-courvosier-rose-cognac',
+    name: 'Courvoisier Rose Cognac',
+  },
   'brand-coconut-jack-cherry-rum': {
     id: 'brand-calico-jack-cherry-rum',
     name: 'Calico Jack Cherry Rum',
