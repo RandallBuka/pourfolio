@@ -88,7 +88,7 @@ export const CORE_SEED_DRINKS: Drink[] = [
     ing('Gold Rum', '1 oz'),
     ing('Butterscotch Schnapps', '1 oz', { allowGenericSubstitution: true }),
   ]),
-  shot('orgasm', 'Orgasm Shot', [
+  shot('orgasm-shot', 'Orgasm Shot', [
     ing('Amaretto', '1/2 oz'),
     ing('Coffee Liqueur', '1/2 oz'),
     ing('Irish Cream', '1/2 oz'),
@@ -111,7 +111,7 @@ export const CORE_SEED_DRINKS: Drink[] = [
     ing('Apple Schnapps', '1 oz'),
     ing('Cranberry Juice', 'splash'),
   ]),
-  shot('woo-woo', 'Woo Woo Shot', [
+  shot('woo-woo-shot', 'Woo Woo Shot', [
     ing('Vodka', '1 oz'),
     ing('Peach Schnapps', '1 oz'),
     ing('Cranberry Juice', '1 oz'),
@@ -408,13 +408,6 @@ export const CORE_SEED_DRINKS: Drink[] = [
     ing('Orange Juice', '1 oz'),
     ing('Lime Juice', '1 oz'),
   ], 'Hurricane glass', 'Shake with ice. Strain over fresh ice.'),
-  cocktail('planters-punch', 'Planter\'s Punch', [
-    ing('Dark Rum', '2 oz'),
-    ing('Orange Juice', '1 oz'),
-    ing('Pineapple Juice', '1 oz'),
-    ing('Grenadine', '1/2 oz'),
-    ing('Simple Syrup', '1/2 oz'),
-  ], 'Collins glass', 'Shake with ice. Strain over fresh ice.'),
   cocktail('sangria', 'Sangria', [
     ing('Red Wine', '1 bottle'),
     ing('Brandy', '2 oz'),

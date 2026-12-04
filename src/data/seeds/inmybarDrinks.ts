@@ -5875,7 +5875,7 @@ export const INMYBAR_SEED_DRINKS: Drink[] = [
     ing('Blavod Black Vodka', '2 oz', { brandName: 'Blavod Black Vodka', allowGenericSubstitution: false, mode: 'premium' }),
     ing('Orange Juice', '4 oz'),
   ], 'Highball Glass', 'Add the Orange Juice to a Highball Glass and a get a bar spoon in order to help layer the drinks.  Pierce the Orange Juice with the Bar Spoon and SLOWLY add the Blavod Black Vodka by pouring it over back of the spoon, allowing it to settle on top on top of the Orange Juice.  Serve with a straw for stirring.', 'Other'),
-  cocktail('planters-punch', 'Planters Punch', [
+  cocktail('planters-punch', 'Planter\'s Punch', [
     ing('Dark Rum', '2 oz'),
     ing('Orange Juice', '2 oz'),
     ing('Pineapple Juice', '2 oz'),

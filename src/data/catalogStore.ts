@@ -245,7 +245,8 @@ function applyCatalog(extIngredients: Ingredient[], extDrinks: Drink[]): void {
     ...CORE_SEED_INGREDIENTS,
     ...migrated.map((item) => enrichWithUsState(item)),
   ])
-  SEED_DRINKS = [...CORE_SEED_DRINKS, ...extDrinks]
+  const extDrinkIds = new Set(extDrinks.map((d) => d.id))
+  SEED_DRINKS = [...CORE_SEED_DRINKS.filter((d) => !extDrinkIds.has(d.id)), ...extDrinks]
   catalogLoaded = true
   notifyCatalogListeners()
 }
