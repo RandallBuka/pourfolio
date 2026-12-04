@@ -4447,15 +4447,6 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     category: 'Spirits',
   },
   {
-    id: 'brand-ciroc-snap-frost-vodka',
-    name: 'Ciroc Snap Frost Vodka',
-    genericName: 'Vodka',
-    company: 'Ciroc',
-    country: 'France',
-    type: 'Vodka',
-    category: 'Spirits',
-  },
-  {
     id: 'brand-citadelle-gin',
     name: 'Citadelle Gin',
     genericName: 'Gin',

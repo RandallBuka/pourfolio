@@ -2415,11 +2415,11 @@ export const INMYBAR_SEED_DRINKS: Drink[] = [
     ing('Club Soda', '6 oz'),
   ], 'Pint Glass', 'Fill a Pint Glass half full with Beer.  Add the Club Soda.  Serve.', 'Other'),
   cocktail('ciroc-n-roll', 'Ciroc \'n\' Roll', [
-    ing('Ciroc Snap Frost Vodka', '2 1/2 oz', { brandName: 'Ciroc Snap Frost Vodka', allowGenericSubstitution: false, mode: 'premium' }),
+    ing('Ciroc Premium Vodka', '2 1/2 oz', { brandName: 'Ciroc Premium Vodka', allowGenericSubstitution: false, mode: 'premium' }),
     ing('Orange Juice', '1 oz'),
     ing('Energy Drink', '1 oz'),
     ing('Lemon', '1 twist', { optional: true }),
-  ], 'Highball Glass', 'Fill a Highball Glass with cubed ice.  Add Ciroc Snap Frost Vodka, Orange Juice and Energy Drink.  Stir, optionally garnish with a twist of Lemon and serve.', 'Cocktail'),
+  ], 'Highball Glass', 'Fill a Highball Glass with cubed ice.  Add Ciroc Premium Vodka, Orange Juice and Energy Drink.  Stir, optionally garnish with a twist of Lemon and serve.', 'Cocktail'),
   cocktail('ciroc-obama', 'Ciroc Obama', [
     ing('Ciroc Premium Vodka', '2 oz', { brandName: 'Ciroc Premium Vodka', allowGenericSubstitution: false, mode: 'premium' }),
     ing('Chambord Liqueur', '1 oz', { brandName: 'Chambord Liqueur', allowGenericSubstitution: false, mode: 'premium' }),
