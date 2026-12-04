@@ -4566,7 +4566,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   {
     id: 'brand-clear-creek-pear-brandy',
     name: 'Clear Creek Pear Brandy',
-    genericName: 'Pear Liqueur',
+    genericName: 'Pear Brandy',
     company: 'Clear Creek Distillery',
     country: 'USA',
     flavor: 'Pear',
