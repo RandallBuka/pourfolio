@@ -41,6 +41,7 @@ const REMOVED_CATALOG_IDS = new Set([
   'brand-coconut-jack-banana-rum',
   'brand-coconut-jack-grape-rum',
   'brand-coconut-jack-orange-rum',
+  'brand-cotton-candy-liqueur',
 ])
 
 /** Rename retired catalog ids when stale caches still carry the old rows. */

@@ -5106,13 +5106,10 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     category: 'Spirits',
   },
   {
-    id: 'brand-cotton-candy-liqueur',
+    id: 'gen-cotton-candy-liqueur',
     name: 'Cotton Candy Liqueur',
     genericName: 'Cotton Candy Liqueur',
-    company: 'Cotton Candy',
-    country: 'France',
-    type: 'Liqueur',
-    category: 'Spirits',
+    category: 'Liqueurs',
   },
   {
     id: 'brand-courvoisier-c-cognac',
