@@ -15,28 +15,33 @@ import './index.css'
 initTheme()
 initNativeShell()
 
-function bootstrap() {
-  const authCallback = hasAuthCallbackInUrl()
-
+function ensureHashRoute() {
+  // GitHub Pages + HashRouter need a hash. A hash-only location.replace often
+  // does not reload the document, so never return before React mounts.
   if (
     import.meta.env.PROD &&
     import.meta.env.BASE_URL !== '/' &&
     !window.location.hash &&
-    !authCallback
+    !hasAuthCallbackInUrl()
   ) {
-    window.location.replace(`${import.meta.env.BASE_URL}#/`)
-    return
+    window.history.replaceState(null, '', `${import.meta.env.BASE_URL}#/`)
   }
+}
 
+function mountApp() {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <App />
     </StrictMode>
   )
+}
 
+function bootstrap() {
+  ensureHashRoute()
+  mountApp()
   void loadCatalog()
 
-  if (authCallback && isSupabaseConfigured()) {
+  if (hasAuthCallbackInUrl() && isSupabaseConfigured()) {
     void initSupabaseAuth()
       .catch(() => undefined)
       .finally(() => cleanAuthParamsFromUrl())
@@ -53,10 +58,8 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.setTimeout(registerSw, 3_000)
 }
 
-bootstrap().catch(() => {
-  createRoot(document.getElementById('root')!).render(
-    <StrictMode>
-      <App />
-    </StrictMode>
-  )
-})
+try {
+  bootstrap()
+} catch {
+  mountApp()
+}
