@@ -45,6 +45,11 @@ const REMOVED_CATALOG_IDS = new Set([
   'brand-cruz-del-sol-blanco-tequila',
   'brand-cruzan-aged-rum-151-proof',
   'brand-cruzan-estate-dark-rum',
+  'brand-dekuyper-bluesberry-schnapps',
+  'brand-dekuyper-cherry-pucker-schnapps',
+  'brand-dekuyper-melon-dew',
+  'brand-dekuyper-orange-liqueur',
+  'brand-dekuyper-ragin-root-beer',
 ])
 
 /** Rename retired catalog ids when stale caches still carry the old rows. */
@@ -128,6 +133,34 @@ const RENAMED_CATALOG_IDS: Record<string, { id: string; name: string }> = {
   'brand-cruz-tequila': {
     id: 'brand-cruz-tequila',
     name: 'Cruz Silver Tequila',
+  },
+  'brand-dekuyper-bluesberry-schnapps': {
+    id: 'brand-dekuyper-blueberry-schnapps',
+    name: 'DeKuyper Blueberry Schnapps',
+  },
+  'brand-dekuyper-cherry-pucker-schnapps': {
+    id: 'brand-dekuyper-cheri-beri-pucker',
+    name: 'DeKuyper Cheri-Beri Pucker',
+  },
+  'brand-dekuyper-melon-dew': {
+    id: 'brand-dekuyper-melon',
+    name: 'DeKuyper Melon Schnapps',
+  },
+  'brand-dekuyper-orange-liqueur': {
+    id: 'brand-dekuyper-curacao-orange',
+    name: 'DeKuyper Curacao Orange',
+  },
+  'brand-dekuyper-ragin-root-beer': {
+    id: 'brand-dekuyper-root-beer-schnapps',
+    name: 'DeKuyper Root Beer Schnapps',
+  },
+  'brand-dekuyper-cheri-beri-pucker': {
+    id: 'brand-dekuyper-cheri-beri-pucker',
+    name: 'DeKuyper Cheri-Beri Pucker',
+  },
+  'brand-dekuyper-melon': {
+    id: 'brand-dekuyper-melon',
+    name: 'DeKuyper Melon Schnapps',
   },
   'brand-courvosier-rose-cognac': {
     id: 'brand-courvosier-rose-cognac',

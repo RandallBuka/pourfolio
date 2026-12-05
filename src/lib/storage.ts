@@ -50,6 +50,11 @@ const INGREDIENT_ID_ALIASES: Record<string, string> = {
   'brand-cruz-del-sol-blanco-tequila': 'brand-cruz-tequila',
   'brand-cruzan-aged-rum-151-proof': 'brand-cruzan-151-rum',
   'brand-cruzan-estate-dark-rum': 'brand-cruzan-aged-dark-rum',
+  'brand-dekuyper-bluesberry-schnapps': 'brand-dekuyper-blueberry-schnapps',
+  'brand-dekuyper-cherry-pucker-schnapps': 'brand-dekuyper-cheri-beri-pucker',
+  'brand-dekuyper-melon-dew': 'brand-dekuyper-melon',
+  'brand-dekuyper-orange-liqueur': 'brand-dekuyper-curacao-orange',
+  'brand-dekuyper-ragin-root-beer': 'brand-dekuyper-root-beer-schnapps',
 }
 
 function remapIngredientId(id: string): string {
