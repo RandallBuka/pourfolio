@@ -6441,8 +6441,8 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     category: 'Spirits',
   },
   {
-    id: 'brand-don-camilo-reposadotequila',
-    name: 'Don Camilo ReposadoTequila',
+    id: 'brand-don-camilo-reposado-tequila',
+    name: 'Don Camilo Reposado Tequila',
     genericName: 'Tequila',
     company: 'Don Camilo',
     country: 'Mexico',
