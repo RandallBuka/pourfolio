@@ -234,6 +234,10 @@ const RENAMED_CATALOG_IDS: Record<string, { id: string; name: string }> = {
     id: 'brand-dekuyper-watermelon-pucker-schnapps',
     name: 'DeKuyper Watermelon Pucker',
   },
+  'brand-don-viejo-tequila-extra-gold': {
+    id: 'brand-don-viejo-tequila-reposado',
+    name: 'Don Viejo Tequila Reposado',
+  },
   'brand-don-camilo-reposadotequila': {
     id: 'brand-don-camilo-reposado-tequila',
     name: 'Don Camilo Reposado Tequila',

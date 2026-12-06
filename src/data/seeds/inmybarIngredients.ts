@@ -6675,8 +6675,8 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     category: 'Spirits',
   },
   {
-    id: 'brand-don-viejo-tequila-extra-gold',
-    name: 'Don Viejo Tequila Extra Gold',
+    id: 'brand-don-viejo-tequila-reposado',
+    name: 'Don Viejo Tequila Reposado',
     genericName: 'Tequila',
     company: 'Don Viejo',
     country: 'Mexico',
