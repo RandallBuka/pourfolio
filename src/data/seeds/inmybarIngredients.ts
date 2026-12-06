@@ -6171,16 +6171,6 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     category: 'Spirits',
   },
   {
-    id: 'brand-dekuyper-raspberry-rush',
-    name: 'DeKuyper Raspberry Rush Schnapps',
-    genericName: 'Raspberry Liqueur',
-    company: 'DeKuyper',
-    country: 'USA',
-    flavor: 'Raspberry',
-    type: 'Liqueur',
-    category: 'Spirits',
-  },
-  {
     id: 'brand-dekuyper-razzmatazz-schnapps',
     name: 'DeKuyper Razzmatazz',
     genericName: 'Raspberry Liqueur',

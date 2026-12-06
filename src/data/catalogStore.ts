@@ -48,6 +48,7 @@ const REMOVED_CATALOG_IDS = new Set([
   'brand-dekuyper-bluesberry-schnapps',
   'brand-dekuyper-blustery-peppermint-100-proof',
   'brand-dekuyper-crantasia-schnapps',
+  'brand-dekuyper-raspberry-rush',
   'brand-dekuyper-melon-dew',
   'brand-dekuyper-orange-liqueur',
   'brand-dekuyper-ragin-root-beer',
@@ -218,10 +219,6 @@ const RENAMED_CATALOG_IDS: Record<string, { id: string; name: string }> = {
   'brand-dekuyper-pomegranate': {
     id: 'brand-dekuyper-pomegranate',
     name: 'DeKuyper Pomegranate Liqueur',
-  },
-  'brand-dekuyper-raspberry-rush': {
-    id: 'brand-dekuyper-raspberry-rush',
-    name: 'DeKuyper Raspberry Rush Schnapps',
   },
   'brand-dekuyper-razzmatazz-schnapps': {
     id: 'brand-dekuyper-razzmatazz-schnapps',
