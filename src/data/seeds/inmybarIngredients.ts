@@ -6756,8 +6756,8 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     category: 'Spirits',
   },
   {
-    id: 'brand-dr-mcgillicuddy-s-mint-schnapps',
-    name: 'Dr. McGillicuddy\'s Mint Schnapps',
+    id: 'brand-dr-mcgillicuddy-s-peppermint-schnapps',
+    name: 'Dr. McGillicuddy\'s Peppermint Schnapps',
     genericName: 'Peppermint Schnapps',
     company: 'Dr. McGillicuddy\'s',
     country: 'Canada',
@@ -6766,8 +6766,8 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     category: 'Spirits',
   },
   {
-    id: 'brand-dr-mcgillicuddy-s-vanilla-schapps',
-    name: 'Dr. McGillicuddy\'s Vanilla Schapps',
+    id: 'brand-dr-mcgillicuddy-s-vanilla-schnapps',
+    name: 'Dr. McGillicuddy\'s Vanilla Schnapps',
     genericName: 'Vanilla Liqueur',
     company: 'Dr. McGillicuddy\'s',
     country: 'Canada',

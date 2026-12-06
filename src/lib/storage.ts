@@ -60,6 +60,8 @@ const INGREDIENT_ID_ALIASES: Record<string, string> = {
   'brand-dekuyper-maui-tropical-schnapps': 'brand-maui-tropical-schnapps',
   'brand-don-camilo-reposadotequila': 'brand-don-camilo-reposado-tequila',
   'brand-don-viejo-tequila-extra-gold': 'brand-don-viejo-tequila-reposado',
+  'brand-dr-mcgillicuddy-s-mint-schnapps': 'brand-dr-mcgillicuddy-s-peppermint-schnapps',
+  'brand-dr-mcgillicuddy-s-vanilla-schapps': 'brand-dr-mcgillicuddy-s-vanilla-schnapps',
   'brand-dolin-de-chambery-dry-vermouth': 'brand-dolin-dry-vermouth',
   'brand-dolin-de-chambery-rogue-vermouth': 'brand-dolin-rouge-vermouth',
 }
