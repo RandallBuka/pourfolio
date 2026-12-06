@@ -6558,15 +6558,6 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     category: 'Spirits',
   },
   {
-    id: 'brand-don-patricio-reposado',
-    name: 'Don Patricio Reposado',
-    genericName: 'Tequila',
-    company: 'Don Patricio Reposado',
-    country: 'Mexico',
-    type: 'Tequila',
-    category: 'Spirits',
-  },
-  {
     id: 'brand-don-pedro-brandy',
     name: 'Don Pedro Brandy',
     genericName: 'Brandy',
