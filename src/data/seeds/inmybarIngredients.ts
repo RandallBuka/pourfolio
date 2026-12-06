@@ -5880,7 +5880,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   },
   {
     id: 'brand-dekuyper-berry-fusion-schnapps',
-    name: 'DeKuyper Berry Fusion Schnapps',
+    name: 'DeKuyper Berry Fusion Pucker',
     genericName: 'Berry Liqueur',
     company: 'DeKuyper',
     country: 'USA',
@@ -5910,7 +5910,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   },
   {
     id: 'brand-dekuyper-blustery-peppermint',
-    name: 'DeKuyper Blustery Peppermint',
+    name: 'DeKuyper Blustery Peppermint Schnapps',
     genericName: 'Peppermint Schnapps',
     company: 'DeKuyper',
     country: 'USA',
@@ -5920,7 +5920,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   },
   {
     id: 'brand-dekuyper-buttershot-schnapps',
-    name: 'DeKuyper Buttershot Schnapps',
+    name: 'DeKuyper Buttershots Schnapps',
     genericName: 'Butterscotch Liqueur',
     company: 'DeKuyper',
     country: 'USA',
@@ -5930,7 +5930,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   },
   {
     id: 'brand-dekuyper-cactus-juice',
-    name: 'DeKuyper Cactus Juice',
+    name: 'DeKuyper Cactus Juice Schnapps',
     genericName: 'Cactus Juice Liqueur',
     company: 'DeKuyper',
     country: 'USA',
@@ -5939,7 +5939,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   },
   {
     id: 'brand-dekuyper-cassis',
-    name: 'DeKuyper Cassis',
+    name: 'DeKuyper Creme de Cassis',
     genericName: 'Creme de Cassis',
     company: 'DeKuyper',
     country: 'USA',
@@ -5948,7 +5948,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   },
   {
     id: 'brand-dekuyper-cherry-pucker-schnapps',
-    name: 'DeKuyper Cherry Pucker Schnapps',
+    name: 'DeKuyper Cherry Pucker',
     genericName: 'Cherry Liqueur',
     company: 'DeKuyper',
     country: 'USA',
@@ -6074,7 +6074,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   },
   {
     id: 'brand-dekuyper-hot-damn-100-proof',
-    name: 'DeKuyper Hot Damn! 100 Proof',
+    name: 'DeKuyper Hot Damn! 100 Proof Schnapps',
     genericName: 'Cinnamon Schnapps',
     company: 'DeKuyper',
     country: 'USA',
@@ -6123,7 +6123,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   },
   {
     id: 'brand-dekuyper-peach-pucker-schnapps',
-    name: 'DeKuyper Peach Pucker Schnapps',
+    name: 'DeKuyper Peach Pucker',
     genericName: 'Peach Liqueur',
     company: 'DeKuyper',
     country: 'USA',
@@ -6152,7 +6152,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   },
   {
     id: 'brand-dekuyper-pomegranate',
-    name: 'DeKuyper Pomegranate',
+    name: 'DeKuyper Pomegranate Liqueur',
     genericName: 'Pomegranate Liqueur',
     company: 'DeKuyper',
     country: 'USA',
@@ -6172,7 +6172,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   },
   {
     id: 'brand-dekuyper-raspberry-rush',
-    name: 'DeKuyper Raspberry Rush',
+    name: 'DeKuyper Raspberry Rush Schnapps',
     genericName: 'Raspberry Liqueur',
     company: 'DeKuyper',
     country: 'USA',
@@ -6182,7 +6182,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   },
   {
     id: 'brand-dekuyper-razzmatazz-schnapps',
-    name: 'DeKuyper Razzmatazz Schnapps',
+    name: 'DeKuyper Razzmatazz',
     genericName: 'Raspberry Liqueur',
     company: 'DeKuyper',
     country: 'USA',
@@ -6222,7 +6222,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   },
   {
     id: 'brand-dekuyper-sour-apple-pucker-schnapps',
-    name: 'DeKuyper Sour Apple Pucker Schnapps',
+    name: 'DeKuyper Sour Apple Pucker',
     genericName: 'Apple Liqueur',
     company: 'DeKuyper',
     country: 'USA',
@@ -6261,7 +6261,7 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
   },
   {
     id: 'brand-dekuyper-watermelon-pucker-schnapps',
-    name: 'DeKuyper Watermelon Pucker Schnapps',
+    name: 'DeKuyper Watermelon Pucker',
     genericName: 'Watermelon Liqueur',
     company: 'DeKuyper',
     country: 'USA',

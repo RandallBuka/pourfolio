@@ -153,11 +153,11 @@ const RENAMED_CATALOG_IDS: Record<string, { id: string; name: string }> = {
   },
   'brand-dekuyper-wilderberry-schnapps': {
     id: 'brand-dekuyper-berry-fusion-schnapps',
-    name: 'DeKuyper Berry Fusion Schnapps',
+    name: 'DeKuyper Berry Fusion Pucker',
   },
   'brand-dekuyper-hot-damn': {
     id: 'brand-dekuyper-hot-damn-100-proof',
-    name: 'DeKuyper Hot Damn! 100 Proof',
+    name: 'DeKuyper Hot Damn! 100 Proof Schnapps',
   },
   'brand-dekuyper-island-blue-pucker': {
     id: 'brand-dekuyper-island-punch-pucker',
@@ -182,6 +182,58 @@ const RENAMED_CATALOG_IDS: Record<string, { id: string; name: string }> = {
   'brand-dekuyper-melon': {
     id: 'brand-dekuyper-melon',
     name: 'DeKuyper Melon Schnapps',
+  },
+  'brand-dekuyper-berry-fusion-schnapps': {
+    id: 'brand-dekuyper-berry-fusion-schnapps',
+    name: 'DeKuyper Berry Fusion Pucker',
+  },
+  'brand-dekuyper-blustery-peppermint': {
+    id: 'brand-dekuyper-blustery-peppermint',
+    name: 'DeKuyper Blustery Peppermint Schnapps',
+  },
+  'brand-dekuyper-buttershot-schnapps': {
+    id: 'brand-dekuyper-buttershot-schnapps',
+    name: 'DeKuyper Buttershots Schnapps',
+  },
+  'brand-dekuyper-cactus-juice': {
+    id: 'brand-dekuyper-cactus-juice',
+    name: 'DeKuyper Cactus Juice Schnapps',
+  },
+  'brand-dekuyper-cassis': {
+    id: 'brand-dekuyper-cassis',
+    name: 'DeKuyper Creme de Cassis',
+  },
+  'brand-dekuyper-cherry-pucker-schnapps': {
+    id: 'brand-dekuyper-cherry-pucker-schnapps',
+    name: 'DeKuyper Cherry Pucker',
+  },
+  'brand-dekuyper-hot-damn-100-proof': {
+    id: 'brand-dekuyper-hot-damn-100-proof',
+    name: 'DeKuyper Hot Damn! 100 Proof Schnapps',
+  },
+  'brand-dekuyper-peach-pucker-schnapps': {
+    id: 'brand-dekuyper-peach-pucker-schnapps',
+    name: 'DeKuyper Peach Pucker',
+  },
+  'brand-dekuyper-pomegranate': {
+    id: 'brand-dekuyper-pomegranate',
+    name: 'DeKuyper Pomegranate Liqueur',
+  },
+  'brand-dekuyper-raspberry-rush': {
+    id: 'brand-dekuyper-raspberry-rush',
+    name: 'DeKuyper Raspberry Rush Schnapps',
+  },
+  'brand-dekuyper-razzmatazz-schnapps': {
+    id: 'brand-dekuyper-razzmatazz-schnapps',
+    name: 'DeKuyper Razzmatazz',
+  },
+  'brand-dekuyper-sour-apple-pucker-schnapps': {
+    id: 'brand-dekuyper-sour-apple-pucker-schnapps',
+    name: 'DeKuyper Sour Apple Pucker',
+  },
+  'brand-dekuyper-watermelon-pucker-schnapps': {
+    id: 'brand-dekuyper-watermelon-pucker-schnapps',
+    name: 'DeKuyper Watermelon Pucker',
   },
   'brand-courvosier-rose-cognac': {
     id: 'brand-courvosier-rose-cognac',
