@@ -73,10 +73,14 @@ export function clearScrollRestoreTimers(): void {
   activeRestoreTimers = []
   activeResizeObserver?.disconnect()
   activeResizeObserver = null
+  const cancel = activeUserCancel
+  activeUserCancel = null
+  cancel?.()
 }
 
 let activeRestoreTimers: number[] = []
 let activeResizeObserver: ResizeObserver | null = null
+let activeUserCancel: (() => void) | null = null
 
 function resolveSavedScroll(historyKey: string, routeKey: string): number | undefined {
   const historySaved = getScrollForRoute(historyKey)
@@ -84,6 +88,8 @@ function resolveSavedScroll(historyKey: string, routeKey: string): number | unde
   const routeSaved = getScrollForRoute(routeKey)
   return routeSaved != null && routeSaved > 0 ? routeSaved : undefined
 }
+
+const USER_SCROLL_SLACK_PX = 8
 
 /** Re-apply saved offset until list content is tall enough (images, catalog rows). */
 export function restoreScrollForRoute(
@@ -96,11 +102,44 @@ export function restoreScrollForRoute(
 
   clearScrollRestoreTimers()
 
-  const apply = () => {
-    container.scrollTop = saved
+  // Catalog/filter updates re-run restore. Don't yank if the user already moved.
+  if (
+    container.scrollTop > USER_SCROLL_SLACK_PX &&
+    Math.abs(container.scrollTop - saved) > USER_SCROLL_SLACK_PX
+  ) {
+    return false
   }
 
-  apply()
+  let lastApplied = -1
+  let stopped = false
+
+  const stop = () => {
+    if (stopped) return
+    stopped = true
+    clearScrollRestoreTimers()
+  }
+
+  const apply = () => {
+    if (stopped) return
+    if (lastApplied >= 0 && Math.abs(container.scrollTop - lastApplied) > USER_SCROLL_SLACK_PX) {
+      stop()
+      return
+    }
+    const maxScroll = Math.max(0, container.scrollHeight - container.clientHeight)
+    container.scrollTop = Math.min(saved, maxScroll)
+    lastApplied = container.scrollTop
+    if (maxScroll >= saved) stop()
+  }
+
+  const onUserIntent = () => stop()
+  container.addEventListener('wheel', onUserIntent, { capture: true, passive: true })
+  container.addEventListener('touchstart', onUserIntent, { capture: true, passive: true })
+  container.addEventListener('pointerdown', onUserIntent, { capture: true, passive: true })
+  activeUserCancel = () => {
+    container.removeEventListener('wheel', onUserIntent, true)
+    container.removeEventListener('touchstart', onUserIntent, true)
+    container.removeEventListener('pointerdown', onUserIntent, true)
+  }
 
   activeResizeObserver = new ResizeObserver(() => apply())
   activeResizeObserver.observe(container)
@@ -109,15 +148,11 @@ export function restoreScrollForRoute(
     activeResizeObserver.observe(list)
   }
 
-  for (const delay of [0, 16, 50, 100, 200, 400, 800, 1200, 2000, 3000, 4000]) {
+  for (const delay of [0, 16, 50, 100, 200, 400]) {
     activeRestoreTimers.push(window.setTimeout(apply, delay))
   }
 
-  activeRestoreTimers.push(
-    window.setTimeout(() => {
-      clearScrollRestoreTimers()
-    }, 5000)
-  )
+  apply()
 
   return true
 }

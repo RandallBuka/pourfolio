@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import {
+  clearScrollRestoreTimers,
   getPageScrollContainer,
   restoreScrollForRoute,
   saveScrollForRoute,
@@ -66,5 +67,8 @@ export function useListScrollRestoration(contentRevision: number): void {
     const container = getPageScrollContainer()
     if (!container) return
     restoreScrollForRoute(container, historyKey, routeKey)
+    return () => {
+      clearScrollRestoreTimers()
+    }
   }, [historyKey, routeKey, contentRevision])
 }
