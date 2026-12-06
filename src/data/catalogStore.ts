@@ -52,6 +52,7 @@ const REMOVED_CATALOG_IDS = new Set([
   'brand-dekuyper-melon-dew',
   'brand-dekuyper-orange-liqueur',
   'brand-dekuyper-ragin-root-beer',
+  'brand-dolin-de-chambery-dry-vermouth',
 ])
 
 /** Rename retired catalog ids when stale caches still carry the old rows. */
@@ -231,6 +232,14 @@ const RENAMED_CATALOG_IDS: Record<string, { id: string; name: string }> = {
   'brand-dekuyper-watermelon-pucker-schnapps': {
     id: 'brand-dekuyper-watermelon-pucker-schnapps',
     name: 'DeKuyper Watermelon Pucker',
+  },
+  'brand-dolin-de-chambery-rogue-vermouth': {
+    id: 'brand-dolin-rouge-vermouth',
+    name: 'Dolin Rouge Vermouth',
+  },
+  'brand-dolin-dry-vermouth': {
+    id: 'brand-dolin-dry-vermouth',
+    name: 'Dolin Dry Vermouth',
   },
   'brand-courvosier-rose-cognac': {
     id: 'brand-courvosier-rose-cognac',

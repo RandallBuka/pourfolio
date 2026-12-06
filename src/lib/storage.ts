@@ -58,6 +58,8 @@ const INGREDIENT_ID_ALIASES: Record<string, string> = {
   'brand-dekuyper-orange-liqueur': 'brand-dekuyper-curacao-orange',
   'brand-dekuyper-ragin-root-beer': 'brand-dekuyper-root-beer-schnapps',
   'brand-dekuyper-maui-tropical-schnapps': 'brand-maui-tropical-schnapps',
+  'brand-dolin-de-chambery-dry-vermouth': 'brand-dolin-dry-vermouth',
+  'brand-dolin-de-chambery-rogue-vermouth': 'brand-dolin-rouge-vermouth',
 }
 
 function remapIngredientId(id: string): string {
