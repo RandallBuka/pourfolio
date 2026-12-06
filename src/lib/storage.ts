@@ -55,6 +55,7 @@ const INGREDIENT_ID_ALIASES: Record<string, string> = {
   'brand-dekuyper-melon-dew': 'brand-dekuyper-melon',
   'brand-dekuyper-orange-liqueur': 'brand-dekuyper-curacao-orange',
   'brand-dekuyper-ragin-root-beer': 'brand-dekuyper-root-beer-schnapps',
+  'brand-dekuyper-maui-tropical-schnapps': 'brand-maui-tropical-schnapps',
 }
 
 function remapIngredientId(id: string): string {

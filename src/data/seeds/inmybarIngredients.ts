@@ -6123,10 +6123,10 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     category: 'Spirits',
   },
   {
-    id: 'brand-dekuyper-maui-tropical-schnapps',
-    name: 'DeKuyper Maui Tropical Schnapps',
+    id: 'brand-maui-tropical-schnapps',
+    name: 'Maui Tropical Schnapps',
     genericName: 'Fruit Liqueur',
-    company: 'DeKuyper',
+    company: 'Sazerac',
     country: 'USA',
     type: 'Liqueur',
     category: 'Spirits',
