@@ -2201,7 +2201,7 @@ export const INMYBAR_SEED_DRINKS: Drink[] = [
   ], 'Rocks Glass', 'Pour 1/2 can of an Energy Drink into a Rocks Glass and fill a small shot glass with Cherry Vodka.  Drop the shot glass into the Energy Drink.  Slam. Note: Special Bomb glasses are available on eBay and other places. They work great for parties and some can be washed and reused.', 'Other'),
   shot('cherry-bottom-shot', 'Cherry Bottom Shot', [
     ing('Jack Daniels Whiskey', '1/2 oz', { brandName: 'Jack Daniels Whiskey', mode: 'premium' }),
-    ing('DeKuyper Hot Damn', '1/2 oz', { brandName: 'DeKuyper Hot Damn', mode: 'premium' }),
+    ing('DeKuyper Hot Damn! 100 Proof', '1/2 oz', { brandName: 'DeKuyper Hot Damn! 100 Proof', mode: 'premium' }),
     ing('Cherry', '1'),
   ], 'Layer the bottom of a Shot Glass with a Cherry or two.  Pour the Whiskey in the glass and then the Cinnamon Schnapps.  Serve, and eat the Cherries at the end.'),
   cocktail('cherry-fizz', 'Cherry Fizz', [

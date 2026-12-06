@@ -46,7 +46,8 @@ const REMOVED_CATALOG_IDS = new Set([
   'brand-cruzan-aged-rum-151-proof',
   'brand-cruzan-estate-dark-rum',
   'brand-dekuyper-bluesberry-schnapps',
-  'brand-dekuyper-cherry-pucker-schnapps',
+  'brand-dekuyper-blustery-peppermint-100-proof',
+  'brand-dekuyper-crantasia-schnapps',
   'brand-dekuyper-melon-dew',
   'brand-dekuyper-orange-liqueur',
   'brand-dekuyper-ragin-root-beer',
@@ -138,21 +139,37 @@ const RENAMED_CATALOG_IDS: Record<string, { id: string; name: string }> = {
     id: 'brand-dekuyper-blueberry-schnapps',
     name: 'DeKuyper Blueberry Schnapps',
   },
-  'brand-dekuyper-cherry-pucker-schnapps': {
-    id: 'brand-dekuyper-cheri-beri-pucker',
-    name: 'DeKuyper Cheri-Beri Pucker',
-  },
   'brand-dekuyper-melon-dew': {
     id: 'brand-dekuyper-melon',
     name: 'DeKuyper Melon Schnapps',
   },
   'brand-dekuyper-orange-liqueur': {
     id: 'brand-dekuyper-curacao-orange',
-    name: 'DeKuyper Curacao Orange',
+    name: 'DeKuyper Orange Curacao',
   },
   'brand-dekuyper-ragin-root-beer': {
     id: 'brand-dekuyper-root-beer-schnapps',
     name: 'DeKuyper Root Beer Schnapps',
+  },
+  'brand-dekuyper-wilderberry-schnapps': {
+    id: 'brand-dekuyper-berry-fusion-schnapps',
+    name: 'DeKuyper Berry Fusion Schnapps',
+  },
+  'brand-dekuyper-hot-damn': {
+    id: 'brand-dekuyper-hot-damn-100-proof',
+    name: 'DeKuyper Hot Damn! 100 Proof',
+  },
+  'brand-dekuyper-island-blue-pucker': {
+    id: 'brand-dekuyper-island-punch-pucker',
+    name: 'DeKuyper Island Punch Pucker',
+  },
+  'brand-dekuyper-curacao-blue': {
+    id: 'brand-dekuyper-curacao-blue',
+    name: 'DeKuyper Blue Curacao',
+  },
+  'brand-dekuyper-curacao-orange': {
+    id: 'brand-dekuyper-curacao-orange',
+    name: 'DeKuyper Orange Curacao',
   },
   'brand-dekuyper-maui-tropical-schnapps': {
     id: 'brand-maui-tropical-schnapps',
