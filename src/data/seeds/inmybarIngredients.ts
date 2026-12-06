@@ -7065,8 +7065,8 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     category: 'Spirits',
   },
   {
-    id: 'brand-el-agave-silver-tequila',
-    name: 'El Agave Silver Tequila',
+    id: 'brand-el-agave-blanco-tequila',
+    name: 'El Agave Blanco Tequila',
     genericName: 'Tequila',
     company: 'El Agave',
     country: 'Mexico',
