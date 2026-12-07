@@ -13,7 +13,7 @@ import {
 import {
   buildSharedShelf,
   encodeSharedShelf,
-  extraItemCategory,
+  extraItemToIngredient,
   getShareUrl,
   sharedShelfImportPlan,
   uniqueImportedBarName,
@@ -722,7 +722,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setState(touchState(imported))
     },
     getShareLink: () => {
-      const data = buildSharedShelf(activeBar, ingredientMap)
+      const customizedIds = new Set([
+        ...Object.keys(state.ingredientOverrides ?? {}),
+        ...state.customIngredients.map((c) => c.id),
+      ])
+      const data = buildSharedShelf(activeBar, ingredientMap, customizedIds)
       return getShareUrl(encodeSharedShelf(data))
     },
     importSharedShelf: (data, shareKey) => {
@@ -739,22 +743,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const customAdds: Ingredient[] = []
         const extraIds: string[] = []
         for (const item of plan.extras) {
-          const nameKey = item.name.trim().toLowerCase()
-          const already =
-            s.customIngredients.find((c) => c.name.trim().toLowerCase() === nameKey)
-            ?? customAdds.find((c) => c.name.trim().toLowerCase() === nameKey)
-          if (already) {
-            extraIds.push(already.id)
-            continue
-          }
-          const created: Ingredient = {
-            id: generateId(),
-            name: item.name.trim() || 'Custom bottle',
-            genericName: item.genericName?.trim() || item.name.trim() || 'Other',
-            company: item.company,
-            category: extraItemCategory(item.category),
-            isCustom: true,
-          }
+          const created = extraItemToIngredient(item, generateId())
           customAdds.push(created)
           extraIds.push(created.id)
         }

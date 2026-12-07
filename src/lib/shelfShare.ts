@@ -16,7 +16,16 @@ export interface SharedShelfItem {
   name: string
   genericName: string
   company?: string
+  country?: string
+  state?: string
+  flavor?: string
+  type?: string
   category?: string
+  barcode?: string
+  abv?: number
+  vintage?: number
+  notes?: string
+  image?: string
 }
 
 export interface SharedShelfData {
@@ -52,12 +61,26 @@ function base64UrlToBytes(encoded: string): Uint8Array {
   return Uint8Array.from(binary, (c) => c.charCodeAt(0))
 }
 
+function shareableImage(image?: string): string | undefined {
+  if (!image || image.startsWith('data:')) return undefined
+  return image
+}
+
 function toItem(ing: Ingredient): SharedShelfItem {
   return {
     name: ing.name,
     genericName: ing.genericName,
     company: ing.company,
+    country: ing.country,
+    state: ing.state,
+    flavor: ing.flavor,
+    type: ing.type,
     category: ing.category,
+    barcode: ing.barcode,
+    abv: ing.abv,
+    vintage: ing.vintage,
+    notes: ing.notes,
+    image: shareableImage(ing.image),
   }
 }
 
@@ -97,14 +120,18 @@ function bitsetToIds(allIds: string[], encoded: string): string[] {
   return ids
 }
 
-export function buildSharedShelf(bar: BarProfile, ingredientMap: Map<string, Ingredient>): SharedShelfData {
+export function buildSharedShelf(
+  bar: BarProfile,
+  ingredientMap: Map<string, Ingredient>,
+  customizedIds: Set<string> = new Set(),
+): SharedShelfData {
   const catalog = new Set(catalogShareIds())
   const ids: string[] = []
   const extra: SharedShelfItem[] = []
   for (const id of bar.ingredientIds) {
     const ing = ingredientMap.get(id)
     if (!ing) continue
-    if (ing.isCustom || !catalog.has(ing.id)) extra.push(toItem(ing))
+    if (ing.isCustom || customizedIds.has(ing.id) || !catalog.has(ing.id)) extra.push(toItem(ing))
     else ids.push(ing.id)
   }
   ids.sort()
@@ -214,6 +241,26 @@ export function shareUrlFitsQr(shareUrl: string): boolean {
 export function extraItemCategory(raw?: string): IngredientCategory {
   if (raw && (CATEGORIES as string[]).includes(raw)) return raw as IngredientCategory
   return 'Other'
+}
+
+export function extraItemToIngredient(item: SharedShelfItem, id: string): Ingredient {
+  return {
+    id,
+    name: item.name.trim() || 'Custom bottle',
+    genericName: item.genericName?.trim() || item.name.trim() || 'Other',
+    company: item.company,
+    country: item.country,
+    state: item.state,
+    flavor: item.flavor,
+    type: item.type,
+    category: extraItemCategory(item.category),
+    barcode: item.barcode,
+    abv: item.abv,
+    vintage: item.vintage,
+    notes: item.notes,
+    image: shareableImage(item.image),
+    isCustom: true,
+  }
 }
 
 /** Catalog ids to put on the copy, plus custom bottles the receiver must create. */
