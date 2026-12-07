@@ -92,10 +92,13 @@ export function IngredientDetailPage() {
       <div className="detail-hero">
         <IngredientThumb ingredient={ingredient} size="lg" expandable />
         <div className="item-name">{ingredient.name}</div>
-        {edited && (
-          <span className="item-badge" style={{ display: 'inline-block', marginTop: 8 }}>
-            Customized
-          </span>
+        {(edited || ingredient.importedFromShare) && (
+          <div className="item-badges" style={{ display: 'inline-flex', flexDirection: 'row', marginTop: 8 }}>
+            {ingredient.importedFromShare && (
+              <span className="item-badge item-badge--shared">From a shared bar</span>
+            )}
+            {edited && <span className="item-badge">Customized</span>}
+          </div>
         )}
         {ingredient.company && (
           <p className="text-muted" style={{ marginTop: 4 }}>{ingredient.company}</p>

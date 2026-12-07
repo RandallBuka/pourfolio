@@ -30,6 +30,8 @@ interface Props {
   onClose: () => void
   onShelfOnly?: boolean
   onShelfOnlyChange?: (value: boolean) => void
+  importedOnly?: boolean
+  onImportedOnlyChange?: (value: boolean) => void
   onShelfIds?: Set<string>
   resultCount: number
   stockFilters?: StockFilters
@@ -43,13 +45,15 @@ export function IngredientFilterPanel({
   onClose,
   onShelfOnly,
   onShelfOnlyChange,
+  importedOnly,
+  onImportedOnlyChange,
   onShelfIds,
   resultCount,
   stockFilters,
   onStockFiltersChange,
   getBarItemMeta,
 }: Props) {
-  const activeCount = getActiveFilterCount(filters, onShelfOnly)
+  const activeCount = getActiveFilterCount(filters, { onShelfOnly, importedOnly })
   const stockCount = stockFilters ? getStockFilterCount(stockFilters) : 0
   const showStock = !!stockFilters && !!onStockFiltersChange && !!getBarItemMeta
 
@@ -66,9 +70,9 @@ export function IngredientFilterPanel({
     return FILTER_FIELD_ORDER.map((field) => ({
       field,
       label: FILTER_FIELD_LABELS[field],
-      options: getFacetOptions(items, field, filters, { onShelfOnly }, onShelfIds),
+      options: getFacetOptions(items, field, filters, { onShelfOnly, importedOnly }, onShelfIds),
     })).filter((s) => s.options.length > 0)
-  }, [items, filters, onShelfOnly, onShelfIds])
+  }, [items, filters, onShelfOnly, importedOnly, onShelfIds])
 
   const toggle = (field: IngredientFilterField, value: string) => {
     onChange(toggleFilterValue(filters, field, value))
@@ -95,6 +99,18 @@ export function IngredientFilterPanel({
               className={`toggle ${onShelfOnly ? 'on' : ''}`}
               onClick={() => onShelfOnlyChange(!onShelfOnly)}
               aria-pressed={onShelfOnly}
+            />
+          </div>
+        )}
+
+        {onImportedOnlyChange && (
+          <div className="filter-toggle-row">
+            <span>From a shared bar</span>
+            <button
+              type="button"
+              className={`toggle ${importedOnly ? 'on' : ''}`}
+              onClick={() => onImportedOnlyChange(!importedOnly)}
+              aria-pressed={importedOnly}
             />
           </div>
         )}
@@ -173,6 +189,7 @@ export function IngredientFilterPanel({
             onClick={() => {
               onChange(clearAllFilters())
               onShelfOnlyChange?.(false)
+              onImportedOnlyChange?.(false)
               if (stockFilters && onStockFiltersChange) onStockFiltersChange(clearStockFilters())
             }}
           >

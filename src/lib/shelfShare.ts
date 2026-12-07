@@ -260,6 +260,7 @@ export function extraItemToIngredient(item: SharedShelfItem, id: string): Ingred
     notes: item.notes,
     image: shareableImage(item.image),
     isCustom: true,
+    importedFromShare: true,
   }
 }
 

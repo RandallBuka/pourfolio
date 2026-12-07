@@ -78,6 +78,8 @@ export function MyIngredientsPage() {
 
   const [showFilters, setShowFilters] = useState(false)
 
+  const [importedOnly, setImportedOnly] = useState(false)
+
   const [showScan, setShowScan] = useState(false)
 
   const [randomMsg, setRandomMsg] = useState<string | null>(null)
@@ -100,7 +102,7 @@ export function MyIngredientsPage() {
 
     let items = barIngredients
 
-    items = applyIngredientFilters(items, filters)
+    items = applyIngredientFilters(items, filters, { importedOnly })
 
     items = applyStockFilters(items, stockFilters, getBarItemMeta)
 
@@ -110,7 +112,7 @@ export function MyIngredientsPage() {
 
     return items
 
-  }, [barIngredients, search, filters, stockFilters, sort, getBarItemMeta])
+  }, [barIngredients, search, filters, stockFilters, sort, getBarItemMeta, importedOnly])
 
 
 
@@ -118,21 +120,29 @@ export function MyIngredientsPage() {
 
     return [
 
-      ...formatActiveFilters(filters),
+      ...formatActiveFilters(filters, { importedOnly }),
 
       ...formatStockFilterPills(stockFilters),
 
     ]
 
-  }, [filters, stockFilters])
+  }, [filters, stockFilters, importedOnly])
 
 
 
-  const filterCount = getActiveFilterCount(filters) + getStockFilterCount(stockFilters)
+  const filterCount = getActiveFilterCount(filters, { importedOnly }) + getStockFilterCount(stockFilters)
 
 
 
   const removePill = (pill: { key: string; field?: string; value?: string; kind?: string }) => {
+
+    if (pill.key === 'imported') {
+
+      setImportedOnly(false)
+
+      return
+
+    }
 
     if (pill.kind === 'stockLevel' && pill.value) {
 
@@ -358,6 +368,12 @@ export function MyIngredientsPage() {
 
             </div>
 
+            {ing.importedFromShare && (
+              <div className="item-badges">
+                <span className="item-badge item-badge--shared">Shared</span>
+              </div>
+            )}
+
           </Link>
 
         ))
@@ -389,6 +405,10 @@ export function MyIngredientsPage() {
           onStockFiltersChange={setStockFilters}
 
           getBarItemMeta={getBarItemMeta}
+
+          importedOnly={importedOnly}
+
+          onImportedOnlyChange={setImportedOnly}
 
         />
 

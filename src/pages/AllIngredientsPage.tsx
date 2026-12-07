@@ -44,6 +44,7 @@ export function AllIngredientsPage() {
     genericName: initialGeneric && !initialBrand && !initialBrandId ? [initialGeneric] : [],
   }))
   const [onShelfOnly, setOnShelfOnly] = useState(false)
+  const [importedOnly, setImportedOnly] = useState(false)
   const [showFilters, setShowFilters] = useState(false)
   const [showAdd, setShowAdd] = useState(false)
   const [showScan, setShowScan] = useState(false)
@@ -95,12 +96,12 @@ export function AllIngredientsPage() {
 
   const filtered = useMemo(() => {
     let items = [...allIngredients].sort((a, b) => a.name.localeCompare(b.name))
-    items = applyIngredientFilters(items, filters, { onShelfOnly }, onShelfIds)
+    items = applyIngredientFilters(items, filters, { onShelfOnly, importedOnly }, onShelfIds)
     if (brandIdFilter) items = applyIngredientBrandIdFilter(items, brandIdFilter)
     else if (brandFilter) items = applyIngredientBrandFilter(items, brandFilter)
     items = applyIngredientSearch(items, search)
     return items
-  }, [allIngredients, search, filters, onShelfOnly, onShelfIds, brandFilter, brandIdFilter])
+  }, [allIngredients, search, filters, onShelfOnly, importedOnly, onShelfIds, brandFilter, brandIdFilter])
 
   useListScrollRestoration(filtered.length)
 
@@ -113,7 +114,7 @@ export function AllIngredientsPage() {
     el.scrollIntoView({ behavior: scrubbing ? 'auto' : 'smooth', block: 'start' })
   }, [])
   const activePills = useMemo(() => {
-    const pills = formatActiveFilters(filters, onShelfOnly)
+    const pills = formatActiveFilters(filters, { onShelfOnly, importedOnly })
     if (brandFilter) {
       pills.unshift({ key: 'brand', label: `Brand: ${brandFilter}` })
     }
@@ -124,12 +125,16 @@ export function AllIngredientsPage() {
       })
     }
     return pills
-  }, [filters, onShelfOnly, brandFilter, brandIdFilter, brandIdLabel])
-  const filterCount = getActiveFilterCount(filters, onShelfOnly) + (brandFilter ? 1 : 0) + (brandIdFilter ? 1 : 0)
+  }, [filters, onShelfOnly, importedOnly, brandFilter, brandIdFilter, brandIdLabel])
+  const filterCount = getActiveFilterCount(filters, { onShelfOnly, importedOnly }) + (brandFilter ? 1 : 0) + (brandIdFilter ? 1 : 0)
 
   const removePill = (pill: { key: string; field?: string; value?: string }) => {
     if (pill.key === 'onShelf') {
       setOnShelfOnly(false)
+      return
+    }
+    if (pill.key === 'imported') {
+      setImportedOnly(false)
       return
     }
     if (pill.key === 'brand') {
@@ -223,7 +228,12 @@ export function AllIngredientsPage() {
                       {isUsCountry(ing.country) && ing.state && `, ${ing.state}`}
                     </div>
                   </div>
-                  {isInBar(ing.id) && <span className="item-badge">On shelf</span>}
+                  {(ing.importedFromShare || isInBar(ing.id)) && (
+                    <div className="item-badges">
+                      {ing.importedFromShare && <span className="item-badge item-badge--shared">Shared</span>}
+                      {isInBar(ing.id) && <span className="item-badge">On shelf</span>}
+                    </div>
+                  )}
                 </Link>
               ))}
             </div>
@@ -246,6 +256,8 @@ export function AllIngredientsPage() {
           onClose={() => setShowFilters(false)}
           onShelfOnly={onShelfOnly}
           onShelfOnlyChange={setOnShelfOnly}
+          importedOnly={importedOnly}
+          onImportedOnlyChange={setImportedOnly}
           onShelfIds={onShelfIds}
           resultCount={filtered.length}
         />

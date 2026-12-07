@@ -1787,6 +1787,19 @@ html.native-app .tab-bar {
   border-radius: 6px;
 }
 
+.item-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.item-badge--shared {
+  color: var(--pf-accent);
+  background: color-mix(in srgb, var(--pf-accent) 16%, transparent);
+}
+
 .section-header {
   padding: 14px 16px 8px;
   font-size: 11px;

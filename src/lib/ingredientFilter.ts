@@ -51,6 +51,7 @@ export interface IngredientFilters {
 
 export interface IngredientFilterOptions {
   onShelfOnly?: boolean
+  importedOnly?: boolean
 }
 
 export const EMPTY_INGREDIENT_FILTERS: IngredientFilters = {
@@ -105,6 +106,7 @@ export function applyIngredientFilters(
 ): Ingredient[] {
   return items.filter((ing) => {
     if (options.onShelfOnly && onShelfIds && !onShelfIds.has(ing.id)) return false
+    if (options.importedOnly && !ing.importedFromShare) return false
     return (
       matchesField(ing, 'category', filters.category) &&
       matchesField(ing, 'genericName', filters.genericName) &&
@@ -142,9 +144,10 @@ export function applyIngredientSearch(items: Ingredient[], query: string): Ingre
   })
 }
 
-export function getActiveFilterCount(filters: IngredientFilters, onShelfOnly?: boolean): number {
+export function getActiveFilterCount(filters: IngredientFilters, options: IngredientFilterOptions = {}): number {
   let n = Object.values(filters).reduce((sum, arr) => sum + arr.length, 0)
-  if (onShelfOnly) n += 1
+  if (options.onShelfOnly) n += 1
+  if (options.importedOnly) n += 1
   return n
 }
 
@@ -188,11 +191,14 @@ export function clearAllFilters(): IngredientFilters {
 
 export function formatActiveFilters(
   filters: IngredientFilters,
-  onShelfOnly?: boolean
+  options: IngredientFilterOptions = {}
 ): Array<{ key: string; label: string; field?: IngredientFilterField; value?: string }> {
   const pills: Array<{ key: string; label: string; field?: IngredientFilterField; value?: string }> = []
-  if (onShelfOnly) {
+  if (options.onShelfOnly) {
     pills.push({ key: 'onShelf', label: 'On shelf only' })
+  }
+  if (options.importedOnly) {
+    pills.push({ key: 'imported', label: 'From a shared bar' })
   }
   for (const field of FILTER_FIELD_ORDER) {
     for (const value of filters[field]) {

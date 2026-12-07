@@ -470,7 +470,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           return {
             ...s,
             customIngredients: s.customIngredients.map((c) =>
-              c.id === id ? { ...c, ...patch, id: c.id, isCustom: true } : c
+              c.id === id ? { ...c, ...patch, id: c.id, isCustom: true, importedFromShare: c.importedFromShare } : c
             ),
           }
         }
@@ -567,7 +567,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           return {
             ...s,
             customIngredients: s.customIngredients.map((c) =>
-              c.id === id ? { ...c, notes: trimmed || undefined, isCustom: true as const } : c
+              c.id === id ? { ...c, notes: trimmed || undefined, isCustom: true as const, importedFromShare: c.importedFromShare } : c
             ),
           }
         }

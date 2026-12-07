@@ -34,6 +34,8 @@ export interface Ingredient {
   vintage?: number
   isCustom?: boolean
   notes?: string
+  /** Created on this device by importing someone else's shared bar. */
+  importedFromShare?: boolean
 }
 
 export interface RecipeIngredient {
