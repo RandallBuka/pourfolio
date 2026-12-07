@@ -2662,6 +2662,18 @@ html.native-app .filter-panel {
   padding: 8px;
 }
 
+.shared-shelf-qr-fallback {
+  margin: 16px;
+  padding: 12px 14px;
+  border-radius: var(--pf-radius-sm);
+  background: var(--pf-error-bg);
+  border: 1px solid var(--pf-error-border);
+  color: var(--pf-danger);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+
 .section-header--split {
   display: flex;
   align-items: center;
@@ -2948,8 +2960,12 @@ html.native-app .filter-panel {
   animation: settings-slide-in 0.28s ease-out;
 }
 
+.settings-subpage-body {
+  padding-top: 16px;
+}
+
 .settings-subpage-sub {
-  margin: -4px 16px 12px;
+  margin: 0 16px 12px;
   font-size: 14px;
   line-height: 1.45;
   color: var(--pf-text-muted);

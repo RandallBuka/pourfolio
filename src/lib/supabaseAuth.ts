@@ -1,5 +1,5 @@
 import type { Session, User } from '@supabase/supabase-js'
-import { getSupabaseClient, isSupabaseConfigured } from './supabaseClient'
+import { getSupabaseClient, isSupabaseConfigured, probeSupabaseReachable } from './supabaseClient'
 
 export function getAuthRedirectUrl(): string {
   if (typeof window === 'undefined') {
@@ -37,17 +37,27 @@ export function cleanAuthParamsFromUrl(): void {
 }
 
 export async function signInWithGoogle(): Promise<void> {
+  await probeSupabaseReachable()
   const sb = getSupabaseClient()
   const redirectTo = getAuthRedirectUrl()
   const { data, error } = await sb.auth.signInWithOAuth({
     provider: 'google',
-    options: { redirectTo },
+    options: { redirectTo, skipBrowserRedirect: true },
   })
   if (error) throw error
   if (!data.url) {
     throw new Error('Google sign-in could not start. Check your Supabase URL secret and Google provider settings.')
   }
-  window.location.assign(data.url)
+  let next: URL
+  try {
+    next = new URL(data.url)
+  } catch {
+    throw new Error('Google sign-in returned a bad URL. Check VITE_SUPABASE_URL in GitHub secrets.')
+  }
+  if (next.protocol !== 'https:') {
+    throw new Error('Google sign-in URL must be https. Check VITE_SUPABASE_URL in GitHub secrets.')
+  }
+  window.location.assign(next.href)
 }
 
 export async function signOutGoogle(): Promise<void> {

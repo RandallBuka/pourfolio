@@ -44,3 +44,35 @@ export function getSupabaseClient(): SupabaseClient {
   }
   return client
 }
+
+/** Fail in-app before the browser opens a host that cannot be reached. */
+export async function probeSupabaseReachable(): Promise<void> {
+  const url = getSupabaseProjectUrl()
+  const key = anonKey?.trim()
+  if (!url || !key) {
+    throw new Error('Cloud sync is not configured.')
+  }
+  const ctrl = new AbortController()
+  const timer = window.setTimeout(() => ctrl.abort(), 8000)
+  try {
+    const res = await fetch(`${url}/auth/v1/settings`, {
+      method: 'GET',
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      signal: ctrl.signal,
+    })
+    if (res.status >= 500) {
+      throw new Error(
+        `Pourfolio cloud is not responding (${res.status}). Check that the Supabase project is running.`
+      )
+    }
+  } catch (err) {
+    if (err instanceof Error && err.message.startsWith('Pourfolio cloud is not responding')) {
+      throw err
+    }
+    throw new Error(
+      'Could not reach Pourfolio cloud. Check your connection, and that VITE_SUPABASE_URL is a live https://YOUR_REF.supabase.co project.'
+    )
+  } finally {
+    window.clearTimeout(timer)
+  }
+}

@@ -18,8 +18,10 @@ export function SettingsSubPage({ title, subtitle, children }: SettingsSubPagePr
   return (
     <div className="page settings-subpage">
       <NavBar title={title} onBack={() => navigate('/more')} />
-      {subtitle ? <p className="settings-subpage-sub">{subtitle}</p> : null}
-      {children}
+      <div className="settings-subpage-body">
+        {subtitle ? <p className="settings-subpage-sub">{subtitle}</p> : null}
+        {children}
+      </div>
     </div>
   )
 }

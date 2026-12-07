@@ -39,7 +39,7 @@ export function AdvancedSettingsModal({
       <div className="modal modal--wide bar-management-modal" onClick={(e) => e.stopPropagation()}>
         <div className="filter-panel-header">
           <div>
-            <h3>Advanced settings</h3>
+            <h3>Advanced Settings</h3>
             <p className="filter-panel-sub">Cloud sync, app cache, and data tools</p>
           </div>
           <button type="button" className="nav-btn" onClick={onClose} aria-label="Close">✕</button>

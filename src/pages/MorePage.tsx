@@ -64,7 +64,7 @@ export function MorePage() {
 
       <Link to="/more/advanced" className="list-item settings-cta">
         <div className="item-info">
-          <div className="item-name">Advanced settings</div>
+          <div className="item-name">Advanced Settings</div>
           <div className="item-subtitle">Share, backup, cloud sync, app cache, and data tools</div>
         </div>
         <span className="settings-cta-chevron" aria-hidden>›</span>

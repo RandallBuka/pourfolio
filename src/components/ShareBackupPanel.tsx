@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ShareQr } from './ShareQr'
 import { useApp } from '../context/AppContext'
 import { downloadBackup } from '../lib/backup'
-import { getShareQrUrl } from '../lib/shelfShare'
 
 export function ShareBackupPanel() {
   const { state, activeBar, importBackup, getShareLink } = useApp()
@@ -66,7 +66,7 @@ export function ShareBackupPanel() {
               <p className="barcode-error">Add bottles to this shelf before sharing.</p>
             ) : (
               <>
-                <img src={getShareQrUrl(shareUrl)} alt="" className="shared-shelf-qr" />
+                <ShareQr url={shareUrl} />
                 <label className="field-label">Share link</label>
                 <input readOnly value={shareUrl} onFocus={(e) => e.target.select()} />
                 {shareToken && (
