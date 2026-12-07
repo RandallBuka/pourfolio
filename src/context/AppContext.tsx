@@ -10,7 +10,15 @@ import {
   getMissingIngredientIdsForDrink,
   getMissingIngredientIdsForDrinks,
 } from '../lib/shoppingList'
-import { buildSharedShelf, encodeSharedShelf, getShareUrl } from '../lib/shelfShare'
+import {
+  buildSharedShelf,
+  encodeSharedShelf,
+  extraItemCategory,
+  getShareUrl,
+  sharedShelfImportPlan,
+  uniqueImportedBarName,
+  type SharedShelfData,
+} from '../lib/shelfShare'
 import {
   loadSyncConfig,
   mergeSyncState,
@@ -123,6 +131,7 @@ interface AppContextValue {
   setBarItemMeta: (ingredientId: string, patch: Partial<BarItemMeta>) => void
   importBackup: (json: string) => void
   getShareLink: () => string
+  importSharedShelf: (data: SharedShelfData, shareKey: string) => void
   syncConfig: import('../lib/cloudSync').SyncConfig
   saveSyncConfig: (config: import('../lib/cloudSync').SyncConfig) => void
   authUser: User | null
@@ -715,6 +724,56 @@ export function AppProvider({ children }: { children: ReactNode }) {
     getShareLink: () => {
       const data = buildSharedShelf(activeBar, ingredientMap)
       return getShareUrl(encodeSharedShelf(data))
+    },
+    importSharedShelf: (data, shareKey) => {
+      const key = shareKey.trim()
+      if (!key) return
+      update((s) => {
+        const existing = s.bars.find((b) => b.sourceShareKey === key)
+        if (existing) {
+          if (s.activeBarId === existing.id) return s
+          return { ...s, activeBarId: existing.id }
+        }
+
+        const plan = sharedShelfImportPlan(data, SEED_INGREDIENTS)
+        const customAdds: Ingredient[] = []
+        const extraIds: string[] = []
+        for (const item of plan.extras) {
+          const nameKey = item.name.trim().toLowerCase()
+          const already =
+            s.customIngredients.find((c) => c.name.trim().toLowerCase() === nameKey)
+            ?? customAdds.find((c) => c.name.trim().toLowerCase() === nameKey)
+          if (already) {
+            extraIds.push(already.id)
+            continue
+          }
+          const created: Ingredient = {
+            id: generateId(),
+            name: item.name.trim() || 'Custom bottle',
+            genericName: item.genericName?.trim() || item.name.trim() || 'Other',
+            company: item.company,
+            category: extraItemCategory(item.category),
+            isCustom: true,
+          }
+          customAdds.push(created)
+          extraIds.push(created.id)
+        }
+
+        const bar: BarProfile = {
+          id: generateId(),
+          name: uniqueImportedBarName(s.bars.map((b) => b.name), data.name),
+          ingredientIds: [...plan.catalogIds, ...extraIds],
+          sourceShareKey: key,
+        }
+        return {
+          ...s,
+          customIngredients: customAdds.length
+            ? [...s.customIngredients, ...customAdds]
+            : s.customIngredients,
+          bars: [...s.bars, bar],
+          activeBarId: bar.id,
+        }
+      })
     },
     syncConfig,
     saveSyncConfig: (config) => setSyncConfig(config),

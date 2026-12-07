@@ -61,7 +61,9 @@ export function ShareBackupPanel() {
         <div className="modal-overlay" onClick={() => setShareOpen(false)}>
           <div className="modal modal--wide" onClick={(e) => e.stopPropagation()}>
             <h3>Share {activeBar.name}</h3>
-            <p className="modal-hint">Anyone with this link can view what's on your shelf (read-only).</p>
+            <p className="modal-hint">
+              Anyone who opens this link gets a copy as a new bar on their phone. Your bar is not changed.
+            </p>
             {activeBar.ingredientIds.length === 0 ? (
               <p className="barcode-error">Add bottles to this shelf before sharing.</p>
             ) : (
@@ -70,8 +72,13 @@ export function ShareBackupPanel() {
                 <label className="field-label">Share link</label>
                 <input readOnly value={shareUrl} onFocus={(e) => e.target.select()} />
                 {shareToken && (
-                  <Link to={`/share/${shareToken}`} className="btn btn-secondary" style={{ textDecoration: 'none', textAlign: 'center' }}>
-                    Preview shared view
+                  <Link
+                    to={`/share/${shareToken}`}
+                    state={{ preview: true }}
+                    className="btn btn-secondary"
+                    style={{ textDecoration: 'none', textAlign: 'center' }}
+                  >
+                    Preview this copy
                   </Link>
                 )}
                 <div className="modal-actions">

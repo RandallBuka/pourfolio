@@ -1,6 +1,16 @@
 import { SEED_INGREDIENTS } from '../data/catalogStore'
 import { useHashRouter } from './routerBase'
-import type { BarProfile, Ingredient } from '../types'
+import type { BarProfile, Ingredient, IngredientCategory } from '../types'
+
+const CATEGORIES: IngredientCategory[] = [
+  'Spirits',
+  'Liqueurs',
+  'Mixers',
+  'Juices',
+  'Fruits',
+  'Garnishes',
+  'Other',
+]
 
 export interface SharedShelfItem {
   name: string
@@ -199,4 +209,54 @@ export function getShareUrl(encoded: string): string {
 
 export function shareUrlFitsQr(shareUrl: string): boolean {
   return new TextEncoder().encode(shareUrl).length <= QR_MAX_BYTES
+}
+
+export function extraItemCategory(raw?: string): IngredientCategory {
+  if (raw && (CATEGORIES as string[]).includes(raw)) return raw as IngredientCategory
+  return 'Other'
+}
+
+/** Catalog ids to put on the copy, plus custom bottles the receiver must create. */
+export function sharedShelfImportPlan(
+  data: SharedShelfData,
+  catalog: Ingredient[],
+): { catalogIds: string[]; extras: SharedShelfItem[] } {
+  const byId = new Map(catalog.map((i) => [i.id, i]))
+  const byName = new Map(catalog.map((i) => [i.name.trim().toLowerCase(), i]))
+
+  if (data.v === 1) {
+    const catalogIds: string[] = []
+    const extras: SharedShelfItem[] = []
+    const seen = new Set<string>()
+    for (const item of data.items) {
+      const hit = byName.get(item.name.trim().toLowerCase())
+      if (hit && !seen.has(hit.id)) {
+        seen.add(hit.id)
+        catalogIds.push(hit.id)
+      } else {
+        extras.push(item)
+      }
+    }
+    return { catalogIds, extras }
+  }
+
+  const catalogIds: string[] = []
+  const seen = new Set<string>()
+  for (const id of data.ids ?? []) {
+    if (byId.has(id) && !seen.has(id)) {
+      seen.add(id)
+      catalogIds.push(id)
+    }
+  }
+  return { catalogIds, extras: data.items }
+}
+
+export function uniqueImportedBarName(existingNames: string[], wanted: string): string {
+  const set = new Set(existingNames)
+  const base = wanted.trim() || 'Shared shelf'
+  if (!set.has(base)) return base
+  if (!set.has(`${base} (copy)`)) return `${base} (copy)`
+  let n = 2
+  while (set.has(`${base} (copy ${n})`)) n++
+  return `${base} (copy ${n})`
 }

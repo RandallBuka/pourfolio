@@ -74,6 +74,8 @@ export interface BarProfile {
   ingredientIds: string[]
   /** Base64 JPEG photo of the physical bar/shelf */
   image?: string
+  /** Same QR/link always opens this copy; the sharer's bar is never written. */
+  sourceShareKey?: string
 }
 
 export interface IngredientOverride {

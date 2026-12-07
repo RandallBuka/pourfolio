@@ -1,7 +1,6 @@
-import { useMemo } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useEffect, useMemo, useRef } from 'react'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { NavBar } from '../components/NavBar'
-import { ShareQr } from '../components/ShareQr'
 import { useApp } from '../context/AppContext'
 import { useCatalogReady } from '../data/catalogStore'
 import { decodeSharedShelf, resolveSharedShelfItems } from '../lib/shelfShare'
@@ -9,8 +8,11 @@ import { decodeSharedShelf, resolveSharedShelfItems } from '../lib/shelfShare'
 export function SharedShelfPage() {
   const { token } = useParams<{ token: string }>()
   const navigate = useNavigate()
-  const { ingredientMap } = useApp()
+  const location = useLocation()
+  const preview = Boolean((location.state as { preview?: boolean } | null)?.preview)
+  const { ingredientMap, importSharedShelf } = useApp()
   const catalogReady = useCatalogReady()
+  const imported = useRef(false)
 
   const data = useMemo(() => {
     if (!token) return null
@@ -22,6 +24,15 @@ export function SharedShelfPage() {
     if ((data.v === 2 || data.v === 3) && !catalogReady) return data.items
     return resolveSharedShelfItems(data, ingredientMap)
   }, [catalogReady, data, ingredientMap])
+
+  const waitingOnCatalog = (data?.v === 2 || data?.v === 3) && !catalogReady
+
+  useEffect(() => {
+    if (preview || !token || !data || waitingOnCatalog || imported.current) return
+    imported.current = true
+    importSharedShelf(data, token)
+    navigate('/', { replace: true })
+  }, [data, importSharedShelf, navigate, preview, token, waitingOnCatalog])
 
   if (!data) {
     return (
@@ -35,43 +46,46 @@ export function SharedShelfPage() {
     )
   }
 
-  const shareUrl = window.location.href
-  const waitingOnCatalog = (data.v === 2 || data.v === 3) && !catalogReady
-  const bottleCount = waitingOnCatalog
-    ? (data.ids?.length ?? 0) + data.items.length
-    : items.length
+  if (!preview) {
+    return (
+      <div className="page">
+        <NavBar title="Shared Shelf" onBack={() => navigate('/')} />
+        <div className="empty-state">
+          <h3>Adding {data.name}</h3>
+          <p>This shelf will be a new bar on this phone. The original bar is not changed.</p>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="page">
-      <NavBar title="Shared Shelf" onBack={() => navigate('/')} />
+      <NavBar title="Shared Shelf" onBack={() => navigate('/more/advanced')} />
 
       <div className="shared-shelf-hero">
         <h2>{data.name}</h2>
-        <p className="text-muted">{bottleCount} bottles · read-only view</p>
-        <ShareQr url={shareUrl} />
-        <p className="modal-hint">Scan to open this shelf on another phone, or copy the link</p>
+        <p className="text-muted">{items.length} bottles · preview</p>
+        <p className="modal-hint">
+          On another phone, this link adds a copy as a new bar. Your bar stays as it is.
+        </p>
       </div>
 
       <div className="section-header">On the shelf</div>
-      {waitingOnCatalog ? (
-        <p className="modal-hint" style={{ padding: '12px 16px' }}>Loading catalog…</p>
-      ) : (
-        <div className="list-container">
-          {items.map((item, idx) => (
-            <div key={`${item.name}-${idx}`} className="list-item">
-              <div className="item-info">
-                <div className="item-name">{item.name}</div>
-                <div className="item-subtitle">{item.company ?? item.genericName}</div>
-                <div className="item-meta">{item.genericName}{item.category ? ` · ${item.category}` : ''}</div>
-              </div>
+      <div className="list-container">
+        {items.map((item, idx) => (
+          <div key={`${item.name}-${idx}`} className="list-item">
+            <div className="item-info">
+              <div className="item-name">{item.name}</div>
+              <div className="item-subtitle">{item.company ?? item.genericName}</div>
+              <div className="item-meta">{item.genericName}{item.category ? ` · ${item.category}` : ''}</div>
             </div>
-          ))}
-        </div>
-      )}
+          </div>
+        ))}
+      </div>
 
       <div className="detail-actions">
         <Link to="/" className="btn btn-primary" style={{ textAlign: 'center', textDecoration: 'none' }}>
-          Open Pourfolio
+          Back to my bar
         </Link>
       </div>
     </div>
