@@ -70,7 +70,7 @@ export async function probeSupabaseReachable(): Promise<void> {
       throw err
     }
     throw new Error(
-      'Could not reach Pourfolio cloud. Check your connection, and that VITE_SUPABASE_URL is a live https://YOUR_REF.supabase.co project.'
+      'The Supabase project URL in this build does not exist. In Supabase → Project Settings → API, copy Project URL (https://abcd.supabase.co), put that exact value in GitHub secret VITE_SUPABASE_URL, then redeploy.'
     )
   } finally {
     window.clearTimeout(timer)
