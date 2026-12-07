@@ -1,3 +1,4 @@
+import { SEED_INGREDIENTS } from '../data/catalogStore'
 import { useHashRouter } from './routerBase'
 import type { BarProfile, Ingredient } from '../types'
 
@@ -9,29 +10,36 @@ export interface SharedShelfItem {
 }
 
 export interface SharedShelfData {
-  v: 1 | 2
+  v: 1 | 2 | 3
   name: string
   sharedAt: string
   items: SharedShelfItem[]
   ids?: string[]
+  catalogFp?: string
 }
 
-/** Byte mode, ECC L, version 40 max is 2953. Leave headroom for camera scanners. */
-const QR_MAX_BYTES = 2200
+/** QR version 40, ECC L, byte mode. */
+const QR_MAX_BYTES = 2953
 
 function toBase64Url(text: string): string {
-  const bytes = new TextEncoder().encode(text)
+  return bytesToBase64Url(new TextEncoder().encode(text))
+}
+
+function fromBase64Url(encoded: string): string {
+  return new TextDecoder().decode(base64UrlToBytes(encoded))
+}
+
+function bytesToBase64Url(bytes: Uint8Array): string {
   let binary = ''
   bytes.forEach((b) => { binary += String.fromCharCode(b) })
   return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 }
 
-function fromBase64Url(encoded: string): string {
+function base64UrlToBytes(encoded: string): Uint8Array {
   const padded = encoded.replace(/-/g, '+').replace(/_/g, '/')
   const pad = padded.length % 4 === 0 ? padded : padded + '='.repeat(4 - (padded.length % 4))
   const binary = atob(pad)
-  const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0))
-  return new TextDecoder().decode(bytes)
+  return Uint8Array.from(binary, (c) => c.charCodeAt(0))
 }
 
 function toItem(ing: Ingredient): SharedShelfItem {
@@ -43,28 +51,73 @@ function toItem(ing: Ingredient): SharedShelfItem {
   }
 }
 
+/** Stable catalog order so a bitset is the same size for 1 bottle or 2,000. */
+export function catalogShareIds(): string[] {
+  return SEED_INGREDIENTS.map((i) => i.id).sort()
+}
+
+function catalogFingerprint(ids: string[]): string {
+  let h = 2166136261
+  for (const id of ids) {
+    for (let i = 0; i < id.length; i++) {
+      h ^= id.charCodeAt(i)
+      h = Math.imul(h, 16777619)
+    }
+    h ^= 124
+    h = Math.imul(h, 16777619)
+  }
+  return (h >>> 0).toString(16)
+}
+
+function idsToBitset(allIds: string[], selected: Set<string>): string {
+  const bytes = new Uint8Array(Math.ceil(allIds.length / 8) || 1)
+  for (let i = 0; i < allIds.length; i++) {
+    if (selected.has(allIds[i])) bytes[i >> 3] |= 1 << (i & 7)
+  }
+  return bytesToBase64Url(bytes)
+}
+
+function bitsetToIds(allIds: string[], encoded: string): string[] {
+  const bytes = base64UrlToBytes(encoded)
+  const ids: string[] = []
+  for (let i = 0; i < allIds.length; i++) {
+    const byte = bytes[i >> 3]
+    if (byte !== undefined && (byte & (1 << (i & 7)))) ids.push(allIds[i])
+  }
+  return ids
+}
+
 export function buildSharedShelf(bar: BarProfile, ingredientMap: Map<string, Ingredient>): SharedShelfData {
+  const catalog = new Set(catalogShareIds())
   const ids: string[] = []
   const extra: SharedShelfItem[] = []
   for (const id of bar.ingredientIds) {
     const ing = ingredientMap.get(id)
     if (!ing) continue
-    if (ing.isCustom) extra.push(toItem(ing))
+    if (ing.isCustom || !catalog.has(ing.id)) extra.push(toItem(ing))
     else ids.push(ing.id)
   }
   ids.sort()
   extra.sort((a, b) => a.name.localeCompare(b.name))
 
   return {
-    v: 2,
+    v: 3,
     name: bar.name.replace(/\n/g, ' ').trim() || 'Shelf',
     sharedAt: new Date().toISOString(),
     items: extra,
     ids,
+    catalogFp: catalogFingerprint(catalogShareIds()),
   }
 }
 
 export function encodeSharedShelf(data: SharedShelfData): string {
+  if (data.v === 3) {
+    const allIds = catalogShareIds()
+    const extra = data.items.length ? JSON.stringify(data.items) : ''
+    const bits = idsToBitset(allIds, new Set(data.ids ?? []))
+    const body = `3\n${data.name}\n${data.sharedAt}\n${data.catalogFp ?? catalogFingerprint(allIds)}\n${bits}\n${extra}`
+    return toBase64Url(body)
+  }
   if (data.v === 2) {
     const extra = data.items.length ? JSON.stringify(data.items) : ''
     const body = `2\n${data.name}\n${data.sharedAt}\n${(data.ids ?? []).join(',')}\n${extra}`
@@ -73,9 +126,30 @@ export function encodeSharedShelf(data: SharedShelfData): string {
   return toBase64Url(JSON.stringify(data))
 }
 
+function parseV3(text: string): SharedShelfData | null {
+  const parts = text.split('\n')
+  if (parts.length < 5) return null
+  const name = parts[1]?.trim()
+  const sharedAt = parts[2] ?? ''
+  const catalogFp = parts[3] ?? ''
+  const bits = parts[4] ?? ''
+  const extraRaw = parts.slice(5).join('\n')
+  let items: SharedShelfItem[] = []
+  if (extraRaw) {
+    const parsed = JSON.parse(extraRaw) as unknown
+    if (!Array.isArray(parsed)) return null
+    items = parsed as SharedShelfItem[]
+  }
+  if (!name) return null
+  const allIds = catalogShareIds()
+  const ids = catalogFp === catalogFingerprint(allIds) ? bitsetToIds(allIds, bits) : []
+  return { v: 3, name, sharedAt, items, ids, catalogFp }
+}
+
 export function decodeSharedShelf(encoded: string): SharedShelfData | null {
   try {
     const text = fromBase64Url(encoded)
+    if (text.startsWith('3\n')) return parseV3(text)
     if (text.startsWith('2\n')) {
       const parts = text.split('\n')
       if (parts.length < 4) return null
@@ -104,7 +178,7 @@ export function resolveSharedShelfItems(
   data: SharedShelfData,
   ingredientMap: Map<string, Ingredient>,
 ): SharedShelfItem[] {
-  if (data.v !== 2 || !data.ids?.length) {
+  if ((data.v !== 2 && data.v !== 3) || !data.ids?.length) {
     return [...data.items].sort((a, b) => a.name.localeCompare(b.name))
   }
   const fromCatalog = data.ids

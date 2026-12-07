@@ -15,11 +15,11 @@ export function SharedShelfPage() {
   const data = useMemo(() => {
     if (!token) return null
     return decodeSharedShelf(token)
-  }, [token])
+  }, [token, catalogReady])
 
   const items = useMemo(() => {
     if (!data) return []
-    if (data.v === 2 && !catalogReady) return data.items
+    if ((data.v === 2 || data.v === 3) && !catalogReady) return data.items
     return resolveSharedShelfItems(data, ingredientMap)
   }, [catalogReady, data, ingredientMap])
 
@@ -36,7 +36,7 @@ export function SharedShelfPage() {
   }
 
   const shareUrl = window.location.href
-  const waitingOnCatalog = data.v === 2 && !catalogReady
+  const waitingOnCatalog = (data.v === 2 || data.v === 3) && !catalogReady
   const bottleCount = waitingOnCatalog
     ? (data.ids?.length ?? 0) + data.items.length
     : items.length
