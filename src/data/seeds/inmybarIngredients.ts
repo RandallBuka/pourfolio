@@ -7191,8 +7191,8 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     category: 'Spirits',
   },
   {
-    id: 'brand-el-tesoro-tequila-plata',
-    name: 'El Tesoro Tequila Plata',
+    id: 'brand-el-tesoro-tequila-blanco',
+    name: 'El Tesoro Tequila Blanco',
     genericName: 'Tequila',
     company: 'El Tesoro',
     country: 'Mexico',
