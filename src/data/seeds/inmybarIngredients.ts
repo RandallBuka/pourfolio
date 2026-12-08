@@ -7182,15 +7182,6 @@ export const INMYBAR_SEED_INGREDIENTS: Ingredient[] = [
     category: 'Spirits',
   },
   {
-    id: 'brand-el-senor-mezcal-de-oaxaca',
-    name: 'El Senor Mezcal De Oaxaca',
-    genericName: 'Tequila',
-    company: 'El Senor',
-    country: 'Mexico',
-    type: 'Tequila',
-    category: 'Spirits',
-  },
-  {
     id: 'brand-el-tesoro-tequila-anejo',
     name: 'El Tesoro Tequila Anejo',
     genericName: 'Tequila',

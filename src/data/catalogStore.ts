@@ -54,6 +54,7 @@ const REMOVED_CATALOG_IDS = new Set([
   'brand-dekuyper-ragin-root-beer',
   'brand-dolin-de-chambery-dry-vermouth',
   'brand-don-patricio-reposado',
+  'brand-el-senor-mezcal-de-oaxaca',
 ])
 
 /** Rename retired catalog ids when stale caches still carry the old rows. */
